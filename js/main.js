@@ -110,6 +110,7 @@ export async function start() {
     }
   }
   function trackArcade(e, detail) {
+    if (e === 'score') return;
     noteAchievements(track(arcade, e, g, session.mode, seedMode, detail));
     persistence.markDirty();
   }
@@ -1130,7 +1131,7 @@ export async function start() {
     gameLoop?.resetClock();
     if (document.hidden) {
       impact.clear();
-    scorePopups.clear();
+      scorePopups.clear();
       pause();
       saveArcade();
       audio.silence();
