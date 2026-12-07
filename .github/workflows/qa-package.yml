@@ -31,6 +31,12 @@ jobs:
         run: npm run sw:check
       - name: Diff hygiene
         run: git diff --check 65a50b9ea6586b1c2febdaf5d5d89f9e44732e03 "$GITHUB_SHA"
+      - name: Verify binary diff applies cleanly
+        run: |
+          git diff --binary --full-index 65a50b9ea6586b1c2febdaf5d5d89f9e44732e03 "$GITHUB_SHA" > /tmp/briks-release.diff
+          git worktree add --detach /tmp/briks-base 65a50b9ea6586b1c2febdaf5d5d89f9e44732e03
+          git -C /tmp/briks-base apply --check /tmp/briks-release.diff
+          git worktree remove /tmp/briks-base
       - name: Build production package
         run: python3 tools/package-release.py --output dist
       - name: Export complete binary diff
