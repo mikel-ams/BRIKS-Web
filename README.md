@@ -2,7 +2,7 @@
 
 Videojuego arcade de bloques para web, instalable como PWA. JavaScript ES Modules, Canvas 2D y Three.js, sin frameworks.
 
-**Versión de partida:** 1.15.0-rc.2 (candidata a estable).
+**Versión de partida:** 1.15.0-rc.3 (candidata a estable).
 
 ## Juego
 

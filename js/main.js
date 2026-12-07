@@ -8,6 +8,7 @@ import { Telemetry } from './game/telemetry.js';
 import { initTitleGame } from './ui/title-game.js';
 import { AttractMode } from './game/attract.js';
 import { ImpactTypography } from './ui/impact.js';
+import { ScorePopups } from './ui/score-popups.js';
 import { dropdown } from './ui/controls.js';
 import { initSettingsUI } from './ui/settings.js';
 import { initAutoUpdate } from './ui/auto-update.js';
@@ -119,6 +120,7 @@ export async function start() {
     getLevel(level, 'campaign', hand, director),
   );
   const impact = new ImpactTypography($('impactLayer'), settings);
+  const scorePopups = new ScorePopups($('scoreLayer'));
   const attractActive = () =>
     settings.attractMode &&
     ['home', 'arcade', 'levels', 'seed', 'playMenu', 'info'].includes(
@@ -157,6 +159,9 @@ export async function start() {
   const eventHub = createEventHub();
   eventHub.on('*', (detail, pos, e) => {
     if (router.screen === 'game') impact.game(e, detail, pos, canvas);
+  });
+  eventHub.on('score', (detail, pos) => {
+    if (router.screen === 'game') scorePopups.game(detail, pos, canvas);
   });
   eventHub.on('*', (detail, pos, e) => audio.event(e, detail, pos));
   eventHub.on('*', (detail, pos, e) => telemetry.event(e, detail, g));
@@ -219,6 +224,7 @@ export async function start() {
     telemetry.finish('abandoned', g);
     cancelGeneration();
     impact.clear();
+    scorePopups.clear();
     request++;
     pending = null;
     dismissIntro();
@@ -270,6 +276,7 @@ export async function start() {
     dailyAuto = null;
     if (reset && gameMode.createSeed) seed = gameMode.createSeed();
     impact.clear();
+    scorePopups.clear();
     audio.unlock();
     cancelGeneration();
     const ticket = ++request;
@@ -726,6 +733,7 @@ export async function start() {
       return;
     dismissIntro();
     impact.clear();
+    scorePopups.clear();
     pausedFrom = g.state;
     g.state = 'paused';
     const gameMode = getMode(session.mode);
@@ -857,6 +865,7 @@ export async function start() {
   function end(e) {
     telemetry.finish(e, g);
     dismissIntro();
+    scorePopups.clear();
     record();
     saveArcade();
     $('pauseBtn').disabled = true;
@@ -1121,6 +1130,7 @@ export async function start() {
     gameLoop?.resetClock();
     if (document.hidden) {
       impact.clear();
+    scorePopups.clear();
       pause();
       saveArcade();
       audio.silence();
