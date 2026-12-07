@@ -1,0 +1,6 @@
+# Preserve the exact bytes of deployed resources: SW integrity is byte based.
+* -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
