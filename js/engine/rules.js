@@ -1,7 +1,7 @@
 import { finishGame } from './policy.js';
 import { DEATH_SECONDS } from '../render/boss-cinematics.js';
 import { marathonBalance } from '../game/marathon.js';
-import { points, blockBonus, awardBonus } from '../game/scoring.js';
+import { points, blockBonus, awardBonus, awardScore } from '../game/scoring.js';
 import { burst } from '../render/particles.js';
 import {
   pushImpact,
@@ -50,7 +50,7 @@ export function bossHitCore(target, x, power = 1, normal = null) {
       { ...target, color: b.id % 6 },
       result === 'defeat',
     );
-  this.score += result === 'part' ? 80 : Math.round(100 * (before - b.hp));
+  awardScore(this, result === 'part' ? 80 : Math.round(100 * (before - b.hp)), 'boss', { x, y: hitY }, { bossId: b.id });
   if (result !== 'phase') {
     burst(this.particles, x, hitY, b.id % 6, 14);
   }
@@ -65,7 +65,7 @@ export function bossHitCore(target, x, power = 1, normal = null) {
   }
   if (result === 'defeat') {
     b.reward = this.policy?.bossReward ?? (1500 + b.id * 150);
-    this.score += b.reward;
+    awardScore(this, b.reward, 'bossReward', { x: b.x + b.w / 2, y: b.y + b.h / 2 }, { bossId: b.id });
     this.lives = Math.min(9, this.lives + (this.policy?.bossLifeReward ?? 1));
     this.jam = 0;
     this.bossDeath = { elapsed: 0, duration: DEATH_SECONDS[b.id] };
@@ -192,7 +192,7 @@ export function damageCore(
     block.alive = false;
     this.combo++;
     this.maxCombo = Math.max(this.maxCombo, this.combo);
-    this.score += points(this.combo);
+    awardScore(this, points(this.combo), 'block', { x: block.x + block.w / 2, y: block.y + block.h / 2 }, { blockType: block.type });
     burst(
       this.particles,
       block.x + block.w / 2,

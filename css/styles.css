@@ -3193,6 +3193,55 @@ body.attract-active[data-ui-theme=dark] #menu .tagline,body.attract-active[data-
   max-height: calc(100dvh - 32px);
   animation: neoPanel .23s var(--ui-ease) both;
 }
+/* Floating score feedback; separate from impact typography to avoid queue interference. */
+#scoreLayer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 99;
+  isolation: isolate;
+}
+#scoreLayer:popover-open { display: block; }
+#scoreLayer::backdrop { background: transparent; pointer-events: none; }
+.score-pop {
+  position: absolute;
+  display: block;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: Impact,'Arial Black','Stack Sans Notch',system-ui,sans-serif;
+  font-size: clamp(14px,2.8vw,21px);
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -.025em;
+  color: var(--score-color,#fff0a0);
+  -webkit-text-stroke: 1px #080a12;
+  paint-order: stroke fill;
+  text-shadow: 1px 1px #080a12,2px 2px var(--score-shadow,#9a5c31),3px 3px #080a12;
+  transform-origin: center;
+  will-change: transform,opacity;
+  animation: score-pop-float .78s cubic-bezier(.2,.72,.22,1) both;
+}
+.score-pop--bonus { --score-color:#7dffd0; --score-shadow:#168e81; }
+.score-pop--boss { --score-color:#ffcf5c; --score-shadow:#f05a72; }
+.score-pop--combo { --score-color:#80eaff; --score-shadow:#526bdb; }
+@keyframes score-pop-float {
+  0% { opacity:0; transform:translate(-50%,-18%) rotate(calc(var(--score-angle) - 4deg)) scale(.55); }
+  18% { opacity:1; transform:translate(-50%,-50%) rotate(calc(var(--score-angle) + 2deg)) scale(1.18); }
+  34%,70% { opacity:1; transform:translate(-50%,-62%) rotate(var(--score-angle)) scale(1); }
+  100% { opacity:0; transform:translate(-50%,-135%) rotate(calc(var(--score-angle) + 3deg)) scale(.84); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .score-pop { animation:none; opacity:1; transform:translate(-50%,-50%); }
+}
 /* SFX overlay survives menu navigation and cannot intercept touches. */
 #impactLayer {
   position: fixed;

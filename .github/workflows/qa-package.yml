@@ -1,0 +1,52 @@
+name: BRIKS QA and production package
+
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Automated tests
+        run: |
+          set -o pipefail
+          npm test | tee results/tests.tap
+      - name: Service Worker integrity
+        run: npm run sw:check
+      - name: Diff hygiene
+        run: git diff --check 65a50b9ea6586b1c2febdaf5d5d89f9e44732e03 "$GITHUB_SHA"
+      - name: Verify binary diff applies cleanly
+        run: |
+          git diff --binary --full-index 65a50b9ea6586b1c2febdaf5d5d89f9e44732e03 "$GITHUB_SHA" > /tmp/briks-release.diff
+          git worktree add --detach /tmp/briks-base 65a50b9ea6586b1c2febdaf5d5d89f9e44732e03
+          git -C /tmp/briks-base apply --check /tmp/briks-release.diff
+          git worktree remove /tmp/briks-base
+      - name: Build production package
+        run: python3 tools/package-release.py --output dist
+      - name: Export complete binary diff
+        run: git diff --binary --full-index 65a50b9ea6586b1c2febdaf5d5d89f9e44732e03 "$GITHUB_SHA" > dist/BRIKS_v1.15.0-rc.3.diff
+      - name: Upload production ZIP and diff
+        uses: actions/upload-artifact@v4
+        with:
+          name: BRIKS-1.15.0-rc.3-production-and-diff
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30

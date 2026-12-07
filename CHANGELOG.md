@@ -1,6 +1,13 @@
 # Historial de cambios
 
-El repositorio se inicializa con BRIKS 1.15.0-rc.2. Se conserva la numeración histórica de la aplicación; no se inventan commits antiguos.
+El repositorio conserva la numeración histórica de la aplicación; no se inventan commits antiguos.
+
+## 1.15.0-rc.3
+- Feedback arcade de puntuación: cifras flotantes junto al bloque, bonificación o jefe que concede puntos.
+- Entrada con escala, elevación y desvanecimiento; color diferenciado para combos, bonificaciones y jefes.
+- Separación espacial de avisos simultáneos y límite de elementos activos para mantener legibilidad y rendimiento.
+- Eventos de puntuación visuales, sin cambios en balance, física, persistencia ni telemetría.
+- Versión y Service Worker sincronizados; paquete de producción generado tras QA automatizado.
 
 ## 1.15.0-rc.2
 - Foco inicial neutro en el menú principal.

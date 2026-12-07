@@ -5,9 +5,26 @@ export function blockBonus(type) {
 export function penaltyBonus(type) {
   return Object.hasOwn(SCORING.penaltyBonus, type) ? SCORING.penaltyBonus[type] : 0;
 }
+export function awardScore(game, amount, kind = 'block', pos = null, metadata = {}) {
+  const value = Math.round(Number(amount));
+  if (!Number.isFinite(value) || value <= 0) return 0;
+  game.score += value;
+  game.emit?.(
+    'score',
+    {
+      amount: value,
+      kind,
+      combo: game.combo || 0,
+      total: game.score,
+      ...metadata,
+    },
+    pos,
+  );
+  return value;
+}
 export function awardBonus(game, kind, type, amount, pos) {
   if (!amount) return;
-  game.score += amount;
+  awardScore(game, amount, 'bonus', pos, { bonusKind: kind, type });
   game.bonusTip = { kind, amount, until: game.time + 3 };
   game.emit('bonus', { kind, type, amount }, pos);
 }

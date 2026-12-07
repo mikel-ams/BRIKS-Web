@@ -128,6 +128,8 @@ function run(mode, n, profile, seconds, seed, legacyProjection = false) {
         bonusTotal += detail.amount; bonusCount++;
         if (legacyProjection) { g.score -= detail.amount; return; }
       }
+      // Score pop-ups are presentation-only; exclude them from the historical gameplay trace.
+      if (event === 'score') return;
       events.update(
         JSON.stringify(canonical([step, event, detail, pos])) + '\n',
       );
