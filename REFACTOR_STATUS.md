@@ -1,0 +1,2 @@
+# BRIKS 1.15.0-rc.2
+Base 1.15.0-rc.1. Correcciones de validación: foco inicial neutro, transición Boss Rush manual/automática con confirmación de salida, bonus fijo H y cápsulas negativas. 105 pruebas aprobadas y 11 puntos Chromium aislado. Línea base de 1.14.4 intacta; proyección de scoring solo en tests y segunda comparación con puntuación real. Pendiente validación en dispositivo y publicación estable. Distribución: briks/ + ZIP ligero de QA externo a briks/.

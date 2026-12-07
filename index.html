@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101321" />
+    <meta
+      name="description"
+      content="Juega a BRIKS: arcade de bloques con estética retro, 100 niveles, 10 jefes y modo infinito. Gratis, sin cuenta y con progreso local."
+    />
+    <meta property="og:title" content="BRIKS — Arcade de bloques" />
+    <meta
+      property="og:description"
+      content="Rompe bloques, supera 100 niveles y desafía a diez jefes. Juega también en modo infinito y Modo Marathon."
+    />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+    <title>BRIKS — Juego arcade de bloques</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/icon-48.png" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body data-mode="menu" data-ui-theme="dark" data-palette="nes">
+    <noscript
+      ><p
+        style="
+          position: fixed;
+          z-index: 20;
+          inset: 16px;
+          background: #151b2b;
+          color: #fff;
+          padding: 20px;
+          font: 16px system-ui;
+        "
+      >
+        BRIKS necesita JavaScript para jugar. Actívalo en tu navegador y recarga
+        la página.
+      </p></noscript
+    >
+    <main id="app">
+      <header class="top">
+        <div class="brand">
+          <img
+            class="brandmark briks-brand-icon"
+            src="assets/icon-32.png"
+            alt=""
+            width="32"
+            height="32"
+          />
+          AMS<span class="dim"> / ARCADE</span>
+        </div>
+        <button id="settingsBtn" class="icon" aria-label="Ajustes">⚙</button>
+      </header>
+
+      <section class="cabinet">
+        <div class="hud" id="hud">
+          <div><small>PUNTOS</small><strong id="score">000000</strong></div>
+          <div class="center">
+            <small id="modeLabel">CAPÍTULO 01</small
+            ><strong id="levelLabel">01 / 100</strong>
+          </div>
+          <div class="right">
+            <small id="rightHudLabel">VIDAS</small
+            ><strong id="lives" aria-label="3 vidas"></strong>
+          </div>
+          <div id="powerHud" aria-label="Efectos activos"></div>
+        </div>
+
+        <div id="stage">
+          <canvas id="game" aria-label="Tablero de BRIKS"></canvas>
+          <div id="fxOverlay"></div>
+          <div id="chapterIntro" hidden aria-hidden="true">
+            <small></small><strong></strong><span></span>
+          </div>
+          <div id="levelOutro" hidden aria-hidden="true">
+            <small></small><strong></strong><span></span>
+          </div>
+          <div id="bossHud" hidden>
+            <span id="bossName"></span><span id="bossPercent"></span>
+            <div
+              id="bossBar"
+              role="progressbar"
+              aria-label="Vida del jefe"
+              aria-valuemin="0"
+            ></div>
+          </div>
+          <output
+            id="diagnosticsHud"
+            hidden
+            aria-label="Diagnóstico gráfico"
+          ></output>
+          <div id="achievementToast" hidden role="status"></div>
+
+          <div id="screen" class="screen">
+            <div class="menu menu-home" id="menu">
+              <div class="home-identity">
+                <div class="hero-kicker">
+                  <img
+                    class="briks-menu-icon"
+                    src="assets/icon-96.png"
+                    alt=""
+                    width="64"
+                    height="64"
+                  />
+                  <span class="eyebrow"
+                    ><span class="led"></span> ARCADE / SOLO JUGADOR</span
+                  >
+                </div>
+                <h1 aria-label="BRIKS.">
+                  <span class="briks-wordmark"
+                    ><span class="hero-letters" aria-hidden="true"
+                      ><i>B</i><i>R</i><i>I</i><i>K</i><i>S</i></span
+                    ><button
+                      type="button"
+                      id="titleDot"
+                      aria-label="Jugar con el punto del título"
+                    >
+                      .
+                    </button></span
+                  >
+                </h1>
+                <p class="tagline">ARCADE DE PRECISIÓN, IMPACTO Y PIXEL ART.</p>
+                <p class="desc home-desc">
+                  Rompe bloques, supera 100 niveles, desafía a 10 jefes y
+                  resiste en el Modo Marathon. Compatible con teclado y control.
+                </p>
+              </div>
+              <div class="home-actions">
+                <button class="primary" id="homePlay">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M8 5v14l12-7z" fill="currentColor" /></svg
+                  ><span>JUGAR</span>
+                </button>
+                <button id="homeSettings">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                      d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"
+                    /></svg
+                  ><span>CONFIGURACIÓN</span>
+                </button>
+                <button id="homeInfo">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 11v6m0-10v1" /></svg
+                  ><span>INFORMACIÓN</span>
+                </button>
+              </div>
+              <aside
+                id="homeUpdate"
+                hidden
+                aria-label="Actualización disponible"
+              >
+                <p id="updateSummary" role="status" aria-live="polite"></p>
+                <button id="applyUpdate" type="button">
+                  APLICAR ACTUALIZACIÓN
+                </button>
+              </aside>
+            </div>
+            <div id="dialog" class="menu dialog" hidden></div>
+          </div>
+        </div>
+
+        <footer class="controls" hidden>
+          <span id="hint">Mueve la barra para comenzar.</span>
+          <button id="pauseBtn" aria-label="Pausa">Ⅱ</button>
+        </footer>
+        <footer id="homeVersion" class="home-version" hidden>
+          <span>V.1.15.0-rc.2</span>
+        </footer>
+      </section>
+
+      <footer class="bottom" hidden>
+        <span
+          ><span class="led"></span>
+          <span id="renderStatus">INICIANDO</span></span
+        ><span>BRIKS · 1.15.0-rc.2</span>
+      </footer>
+    </main>
+
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <form method="dialog">
+        <div class="sheethead">
+          <h2 id="settingsTitle">CONFIGURACIÓN</h2>
+          <button aria-label="Cerrar configuración">×</button>
+        </div>
+        <div class="settings-layout">
+          <nav
+            class="settings-categories"
+            aria-label="Categorías de configuración"
+          >
+            <button
+              type="button"
+              data-category="appearance"
+              aria-controls="settings-appearance"
+              aria-pressed="false"
+            >
+              <strong>Personalización</strong
+              ><small>Paleta, tema y escenario</small>
+            </button>
+            <button
+              type="button"
+              data-category="sound"
+              aria-controls="settings-sound"
+              aria-pressed="false"
+            >
+              <strong>Sonido</strong><small>Música y efectos</small>
+            </button>
+            <button
+              type="button"
+              data-category="graphics"
+              aria-controls="settings-graphics"
+              aria-pressed="false"
+            >
+              <strong>Gráficos</strong><small>Calidad, luz y efectos</small>
+            </button>
+            <button
+              type="button"
+              data-category="controls"
+              aria-controls="settings-controls"
+              aria-pressed="false"
+            >
+              <strong>Controles</strong
+              ><small>Movimiento, sensor y vibración</small>
+            </button>
+            <button
+              type="button"
+              data-category="system"
+              aria-controls="settings-system"
+              aria-pressed="false"
+            >
+              <strong>Sistema</strong
+              ><small>Diagnóstico, versión y actualización</small>
+            </button>
+          </nav>
+          <div class="settings-content">
+            <div id="settingsOverview" class="settings-overview">
+              <p>
+                Elige una categoría para configurar tu experiencia de juego.
+              </p>
+            </div>
+            <section
+              class="settings-panel"
+              id="settings-appearance"
+              hidden
+              aria-labelledby="heading-appearance"
+            >
+              <h3 id="heading-appearance" tabindex="-1">Personalización</h3>
+              <label
+                >Paleta
+                <select id="setPalette">
+                  <option value="nes">NES clásica</option>
+                  <option value="neon">Neón moderna</option>
+                  <option value="amber">Amber Arcade</option>
+                  <option value="frost">Frost Glacier</option>
+                </select></label
+              >
+              <label
+                >Tema de interfaz
+                <select id="uiTheme">
+                  <option value="dark">Oscuro</option>
+                  <option value="light">Claro</option>
+                </select></label
+              >
+              <label
+                >Escenario
+                <select id="scenery">
+                  <option value="skyline">Atlas mundial</option>
+                  <option value="arcade">Arcade</option>
+                </select></label
+              >
+              <button type="button" class="settings-back">← CATEGORÍAS</button>
+            </section>
+            <section
+              class="settings-panel"
+              id="settings-sound"
+              hidden
+              aria-labelledby="heading-sound"
+            >
+              <h3 id="heading-sound" tabindex="-1">Sonido</h3>
+              <label>Audio <input type="checkbox" id="sound" /></label>
+              <label
+                >Banda sonora
+                <select id="musicStyle">
+                  <option value="auto">Automática</option>
+                  <option value="pulse">Pixel Pulse</option>
+                  <option value="horizon">Night Horizon</option>
+                  <option value="orbit">Orbital Drift</option>
+                </select></label
+              >
+              <label
+                >Música
+                <input
+                  id="musicVolume"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.05"
+              /></label>
+              <label
+                >Efectos
+                <input id="sfxVolume" type="range" min="0" max="1" step="0.05"
+              /></label>
+              <button type="button" class="settings-back">← CATEGORÍAS</button>
+            </section>
+            <section
+              class="settings-panel"
+              id="settings-graphics"
+              hidden
+              aria-labelledby="heading-graphics"
+            >
+              <h3 id="heading-graphics" tabindex="-1">Gráficos</h3>
+              <label
+                >Calidad
+                <select id="quality">
+                  <option value="auto">Automática</option>
+                  <option value="high">Alta</option>
+                  <option value="medium">Media</option>
+                  <option value="low">Baja</option>
+                  <option value="off">Sin efectos</option>
+                </select></label
+              >
+              <label
+                >Demostración en inicio <input type="checkbox" id="attractMode"
+              /></label>
+              <label
+                >Texto de impacto
+                <select id="impactTypography">
+                  <option value="always">Siempre</option>
+                  <option value="normal">Normal</option>
+                  <option value="subtle">Sutil</option>
+                  <option value="off">Desactivado</option>
+                </select></label
+              >
+              <label
+                >Parallax de capas <input type="checkbox" id="layerParallax"
+              /></label>
+              <label
+                >Iluminación dinámica <input type="checkbox" id="lighting"
+              /></label>
+              <label>Bloom <input type="checkbox" id="bloom" /></label>
+              <label>CRT <input type="checkbox" id="crt" /></label>
+              <label
+                >CRT Atlas
+                <select id="skylineCRT">
+                  <option value="auto">Según paleta</option>
+                  <option value="on">Activado</option>
+                  <option value="off">Desactivado</option>
+                </select></label
+              >
+              <button type="button" id="retry3d" hidden>
+                REINTENTAR MOTOR 3D
+              </button>
+              <button type="button" class="settings-back">← CATEGORÍAS</button>
+            </section>
+            <section
+              class="settings-panel"
+              id="settings-controls"
+              hidden
+              aria-labelledby="heading-controls"
+            >
+              <h3 id="heading-controls" tabindex="-1">Controles</h3>
+              <p class="control-guide">
+                Teclado: ← → o A/D, Espacio o Enter para lanzar, Esc para pausa.
+                Mando compatible: stick o cruceta, botón principal para lanzar,
+                Start para pausa, botón secundario para volver.
+              </p>
+              <label
+                >Control
+                <select id="control">
+                  <option value="relative">Relativo</option>
+                  <option value="absolute">Absoluto</option>
+                </select></label
+              >
+              <label>Movimiento <input type="checkbox" id="motion" /></label>
+              <label
+                >Profundidad
+                <select id="depthIntensity">
+                  <option value="off">Desactivada</option>
+                  <option value="low">Suave</option>
+                  <option value="medium">Media</option>
+                  <option value="high">Intensa</option>
+                </select></label
+              >
+              <button type="button" id="gyroBtn">ACTIVAR SENSOR</button>
+              <label>Vibración <input type="checkbox" id="haptic" /></label>
+              <label>Mostrar fantasma <input type="checkbox" id="showGhost" /></label>
+              <button type="button" class="settings-back">← CATEGORÍAS</button>
+            </section>
+            <section
+              class="settings-panel"
+              id="settings-system"
+              hidden
+              aria-labelledby="heading-system"
+            >
+              <h3 id="heading-system" tabindex="-1">Sistema</h3>
+              <label
+                >Diagnóstico gráfico <input type="checkbox" id="diagnostics"
+              /></label>
+              <button type="button" id="fullscreenBtn">
+                PANTALLA COMPLETA
+              </button>
+              <p id="fullscreenStatus" role="status"></p>
+              <button
+                type="button"
+                id="refreshApp"
+                aria-describedby="refreshStatus"
+              >
+                FORZAR ACTUALIZACIÓN ↻
+              </button>
+              <progress
+                id="refreshProgress"
+                aria-label="Actualización en curso"
+                hidden
+              ></progress>
+              <button type="button" id="cancelRefresh" hidden>
+                CANCELAR COMPROBACIÓN
+              </button>
+              <p
+                id="refreshStatus"
+                class="refresh-status"
+                role="status"
+                aria-live="polite"
+              >
+                BRIKS busca actualizaciones automáticamente al abrir y al volver
+                a la aplicación. Este botón también permite verificar los
+                recursos instalados. Requiere conexión.
+              </p>
+              <div class="reset-zone">
+                <h4>RESTABLECER DATOS</h4>
+                <button type="button" id="resetGame" class="reset-danger">
+                  RESTABLECER JUEGO
+                </button>
+                <p>
+                  Elimina progreso, récords, logros y estadísticas. Conserva tus
+                  ajustes.
+                </p>
+                <button type="button" id="resetAll" class="reset-danger">
+                  RESTABLECIMIENTO GENERAL
+                </button>
+                <p>
+                  Elimina todos los datos locales de BRIKS y restaura los
+                  ajustes de fábrica.
+                </p>
+              </div>
+              <p class="settings-version">
+                Versión instalada: <strong>1.15.0-rc.2</strong>
+              </p>
+              <button type="button" class="settings-back">← CATEGORÍAS</button>
+            </section>
+          </div>
+        </div>
+        <button class="primary">LISTO</button>
+      </form>
+    </dialog>
+
+    <dialog
+      id="resetDialog"
+      aria-labelledby="resetTitle"
+      aria-describedby="resetDescription"
+    >
+      <div class="reset-sheet">
+        <h2 id="resetTitle">RESTABLECER</h2>
+        <p id="resetDescription"></p>
+        <p>
+          Esta acción no se puede deshacer. Exporta una copia de seguridad antes
+          si quieres conservar tus datos.
+        </p>
+        <p id="resetStatus" role="alert" hidden></p>
+        <button id="cancelReset" type="button" class="primary" autofocus>
+          CANCELAR
+        </button>
+        <button id="confirmReset" type="button" class="reset-danger">
+          BORRAR DATOS
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="applyUpdateDialog" aria-labelledby="applyUpdateTitle">
+      <div class="update-sheet">
+        <h2 id="applyUpdateTitle">ACTUALIZACIÓN</h2>
+        <p id="applyUpdateStatus" role="status" aria-live="polite"></p>
+        <button id="closeApplyUpdate" type="button" hidden>VOLVER</button>
+      </div>
+    </dialog>
+
+    <div id="loading">
+      <div>
+        <span>BRIKS / ARCADE</span>
+        <img
+          class="briks-loading-icon"
+          src="assets/icon-96.png"
+          alt=""
+          width="72"
+          height="72"
+        />
+        <h2>BRIKS.</h2>
+        <div class="loadbar"><i></i></div>
+        <p id="loadText">PREPARANDO TABLERO...</p>
+        <button id="retry" hidden>REINTENTAR</button>
+      </div>
+    </div>
+
+    <div id="impactLayer" popover="manual" aria-hidden="true"></div>
+    <script type="module" src="js/bootstrap.js"></script>
+  </body>
+</html>

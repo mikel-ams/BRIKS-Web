@@ -1,0 +1,258 @@
+{
+  "nes": {
+    "bg": "#101321",
+    "far": "#171c35",
+    "grid": "#293652",
+    "colors": [
+      "#ff577d",
+      "#ffcc55",
+      "#59edc1",
+      "#619dff",
+      "#bb84ff",
+      "#ff9655"
+    ],
+    "paddle": "#ffcc55",
+    "ball": "#fff7d1",
+    "bloom": 0.36,
+    "crt": 0.58,
+    "scenery": {
+      "sky": [
+        "#101321",
+        "#191c32",
+        "#25283e",
+        "#353047",
+        "#4a374f",
+        "#65425a",
+        "#86546a"
+      ],
+      "mountain": "#292e48",
+      "mountainEdge": "#424763",
+      "cityFar": "#22253a",
+      "cityNear": "#131a2b",
+      "windowA": "#6e626e",
+      "windowB": "#82704e",
+      "floor": "#0b1020",
+      "grid": "#45516b",
+      "wallDark": "#101321",
+      "wallMid": "#35445e",
+      "accent": "#b69a56",
+      "star": "#aeb9cb",
+      "resolution": 0.5,
+      "grade": {
+        "levels": 6,
+        "dither": 0.8,
+        "sat": 1.1,
+        "contrast": 1.05
+      },
+      "crt": {
+        "uScan": 0.09100000000000001,
+        "uCurve": 0.05,
+        "uMask": 0.06760000000000001,
+        "uAberr": 0.44999999999999996,
+        "uVignette": 0.07700000000000001,
+        "uNoise": 0.03
+      }
+    },
+    "lighting": {
+      "color": "#ffe6a0",
+      "radius": 34,
+      "strength": 0.48,
+      "halo": 0.06875,
+      "mode": 0
+    },
+    "bloomThreshold": 0.49,
+    "bloomRadius": 0.18
+  },
+  "neon": {
+    "bg": "#100d21",
+    "far": "#23153d",
+    "grid": "#39234f",
+    "colors": [
+      "#fc54ea",
+      "#b9ff54",
+      "#48eaff",
+      "#8976ff",
+      "#ff6e72",
+      "#fbb65b"
+    ],
+    "paddle": "#48eaff",
+    "ball": "#ffffff",
+    "bloom": 0.42,
+    "crt": 0.04,
+    "bloomThreshold": 0.38,
+    "bloomRadius": 0.19,
+    "scenery": {
+      "sky": [
+        "#100d21",
+        "#1a1532",
+        "#28203e",
+        "#3a244c",
+        "#4a2c58",
+        "#64365e",
+        "#794464"
+      ],
+      "mountain": "#27213f",
+      "mountainEdge": "#454062",
+      "cityFar": "#251a3b",
+      "cityNear": "#16142b",
+      "windowA": "#695179",
+      "windowB": "#42717a",
+      "floor": "#100d21",
+      "grid": "#4e4165",
+      "wallDark": "#100d21",
+      "wallMid": "#3d315a",
+      "accent": "#568fa5",
+      "star": "#b2aecf",
+      "resolution": 0.85,
+      "grade": {
+        "levels": 0,
+        "dither": 0,
+        "sat": 1.2,
+        "contrast": 1.08
+      },
+      "crt": {
+        "uScan": 0.039,
+        "uCurve": 0.02,
+        "uMask": 0.0182,
+        "uAberr": 0.22499999999999998,
+        "uVignette": 0.066,
+        "uNoise": 0.01
+      }
+    },
+    "lighting": {
+      "color": "#65eaff",
+      "radius": 44,
+      "strength": 0.5519999999999999,
+      "halo": 0.10625000000000001,
+      "mode": 1
+    }
+  },
+  "amber": {
+    "bg": "#17100d",
+    "far": "#2c1c13",
+    "grid": "#5c3d25",
+    "colors": [
+      "#ff8743",
+      "#ffdf76",
+      "#67d8ad",
+      "#dc668a",
+      "#a89bea",
+      "#b5c963"
+    ],
+    "paddle": "#ffcc80",
+    "ball": "#fff1bc",
+    "bloom": 0.32,
+    "crt": 0.42,
+    "scenery": {
+      "sky": [
+        "#17100d",
+        "#25170f",
+        "#362315",
+        "#493019",
+        "#674124",
+        "#815235",
+        "#a56e43"
+      ],
+      "mountain": "#2d2019",
+      "mountainEdge": "#684932",
+      "cityFar": "#34231a",
+      "cityNear": "#21160f",
+      "windowA": "#a67a48",
+      "windowB": "#d39a59",
+      "floor": "#36241a",
+      "grid": "#68482b",
+      "wallDark": "#b28b53",
+      "wallMid": "#d4a776",
+      "accent": "#f4ce94",
+      "star": "#f4ce94",
+      "resolution": 0.5,
+      "grade": {
+        "levels": 12,
+        "dither": 0.45,
+        "sat": 1.03,
+        "contrast": 1.02
+      },
+      "crt": {
+        "uScan": 0.078,
+        "uCurve": 0.035,
+        "uMask": 0.041600000000000005,
+        "uAberr": 0.26249999999999996,
+        "uVignette": 0.05500000000000001,
+        "uNoise": 0.018
+      }
+    },
+    "bloomThreshold": 0.43,
+    "bloomRadius": 0.17,
+    "lighting": {
+      "color": "#ffc06b",
+      "radius": 39,
+      "strength": 0.544,
+      "halo": 0.08750000000000001,
+      "mode": 2
+    }
+  },
+  "frost": {
+    "bg": "#0b1726",
+    "far": "#162b40",
+    "grid": "#31576c",
+    "colors": [
+      "#55ddff",
+      "#80f0ad",
+      "#6689f5",
+      "#d19afa",
+      "#ff91b5",
+      "#ffe29a"
+    ],
+    "paddle": "#7de8ff",
+    "ball": "#e9fbff",
+    "bloom": 0.37,
+    "crt": 0.06,
+    "bloomThreshold": 0.43,
+    "bloomRadius": 0.22,
+    "scenery": {
+      "sky": [
+        "#0b1726",
+        "#112337",
+        "#19334b",
+        "#23445b",
+        "#35596c",
+        "#466e83",
+        "#7195ab"
+      ],
+      "mountain": "#20394e",
+      "mountainEdge": "#486a81",
+      "cityFar": "#1c354a",
+      "cityNear": "#122638",
+      "windowA": "#5d91ab",
+      "windowB": "#a8c8d5",
+      "floor": "#13283c",
+      "grid": "#32586e",
+      "wallDark": "#518399",
+      "wallMid": "#79c8e4",
+      "accent": "#b4d5e5",
+      "star": "#b4d5e5",
+      "resolution": 0.85,
+      "grade": {
+        "levels": 0,
+        "dither": 0,
+        "sat": 1.12,
+        "contrast": 1.02
+      },
+      "crt": {
+        "uScan": 0.026000000000000002,
+        "uCurve": 0.015,
+        "uMask": 0.013000000000000001,
+        "uAberr": 0.135,
+        "uVignette": 0.05500000000000001,
+        "uNoise": 0.008
+      }
+    },
+    "lighting": {
+      "color": "#a0e8ff",
+      "radius": 48,
+      "strength": 0.512,
+      "halo": 0.10625000000000001,
+      "mode": 3
+    }
+  }
+}

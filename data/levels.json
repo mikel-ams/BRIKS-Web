@@ -1,0 +1,194 @@
+{
+  "1": ["...NNN...", "..NNNNN..", ".NNNNNNN.", "NNNNNNNNN", "NNNNNNNNN"],
+  "2": ["N.N.N.N.N", ".N.N.N.N.", "N.N.N.N.N", ".N.N.N.N.", "N.N.N.N.N"],
+  "3": ["N.NN.NN.N", "NN.NNN.NN", ".NN.N.NN.", "N.NN.NN.N", "NN.NNN.NN"],
+  "11": ["...NRN...", "..NRNNN..", ".NRNNNRN.", "NRNNNRNNN", "RNNNRNNNR"],
+  "12": ["R.N.R.N.R", ".N.R.N.R.", "N.R.N.R.N", ".R.N.R.N.", "R.N.R.N.R"],
+  "13": ["R.NN.NN.R", "NN.RNN.RN", ".NR.N.RN.", "N.NN.RN.N", "RN.NRN.NR"],
+  "21": ["...NEN...", "..NENNN..", ".NENNNEN.", "NENNNENNN", "ENNNENNNE"],
+  "22": ["E.N.E.N.E", ".N.E.N.E.", "N.E.N.E.N", ".E.N.E.N.", "E.N.E.N.E"],
+  "23": ["E.NN.NN.E", "NN.ENN.EN", ".NE.N.EN.", "N.NN.EN.N", "EN.NEN.NE"],
+  "31": [
+    "...NPN...",
+    "..NPNNN..",
+    ".NPNNNPN.",
+    "NPNNNPNNN",
+    "PNNNPNNNP",
+    "NNNPNNNPN"
+  ],
+  "32": [
+    "P.N.P.N.P",
+    ".N.P.N.P.",
+    "N.P.N.P.N",
+    ".P.N.P.N.",
+    "P.N.P.N.P",
+    ".N.P.N.P."
+  ],
+  "33": [
+    "P.NN.NN.P",
+    "NN.PNN.PN",
+    ".NP.N.PN.",
+    "N.NN.PN.N",
+    "PN.NPN.NP",
+    ".NN.N.NP."
+  ],
+  "41": [
+    "...NMN...",
+    "..NMNNN..",
+    ".NMNNNMN.",
+    "NMNNNMNNN",
+    "MNNNMNNNM",
+    "NNNMNNNMN"
+  ],
+  "42": [
+    "M.N.M.N.M",
+    ".N.M.N.M.",
+    "N.M.N.M.N",
+    ".M.N.M.N.",
+    "M.N.M.N.M",
+    ".N.M.N.M."
+  ],
+  "43": [
+    "M.NN.NN.M",
+    "NN.MNN.MN",
+    ".NM.N.MN.",
+    "N.NN.MN.N",
+    "MN.NMN.NM",
+    ".NN.N.NM."
+  ],
+  "51": [
+    "...NGN...",
+    "..NGNNN..",
+    ".NGNNNGN.",
+    "NGNNNGNNN",
+    "GNNNGNNNG",
+    "NNNGNNNGN"
+  ],
+  "52": [
+    "G.N.G.N.G",
+    ".N.G.N.G.",
+    "N.G.N.G.N",
+    ".G.N.G.N.",
+    "G.N.G.N.G",
+    ".N.G.N.G."
+  ],
+  "53": [
+    "G.NN.NN.G",
+    "NN.GNN.GN",
+    ".NG.N.GN.",
+    "N.NN.GN.N",
+    "GN.NGN.NG",
+    ".NN.N.NG."
+  ],
+  "61": [
+    "...NHN...",
+    "..NHNNN..",
+    ".NHNNNHN.",
+    "NHNNNHNNN",
+    "HNNNHNNNH",
+    "NNNHNNNHN",
+    "NNHNNNHNN"
+  ],
+  "62": [
+    "H.N.H.N.H",
+    ".N.H.N.H.",
+    "N.H.N.H.N",
+    ".H.N.H.N.",
+    "H.N.H.N.H",
+    ".N.H.N.H.",
+    "N.H.N.H.N"
+  ],
+  "63": [
+    "H.NN.NN.H",
+    "NN.HNN.HN",
+    ".NH.N.HN.",
+    "N.NN.HN.N",
+    "HN.NHN.NH",
+    ".NN.N.NH.",
+    "N.HN.NH.N"
+  ],
+  "71": [
+    "...NHN...",
+    "..NHNNN..",
+    ".NHNNNHN.",
+    "NHNNNHNNN",
+    "HNNNHNNNH",
+    "NNNHNNNHN",
+    "NNHNNNHNN"
+  ],
+  "72": [
+    "H.N.H.N.H",
+    ".N.H.N.H.",
+    "N.H.N.H.N",
+    ".H.N.H.N.",
+    "H.N.H.N.H",
+    ".N.H.N.H.",
+    "N.H.N.H.N"
+  ],
+  "73": [
+    "H.NN.NN.H",
+    "NN.HNN.HN",
+    ".NH.N.HN.",
+    "N.NN.HN.N",
+    "HN.NHN.NH",
+    ".NN.N.NH.",
+    "N.HN.NH.N"
+  ],
+  "81": [
+    "...NHN...",
+    "..NHNNN..",
+    ".NHNNNHN.",
+    "NHNNNHNNN",
+    "HNNNHNNNH",
+    "NNNHNNNHN",
+    "NNHNNNHNN"
+  ],
+  "82": [
+    "H.N.H.N.H",
+    ".N.H.N.H.",
+    "N.H.N.H.N",
+    ".H.N.H.N.",
+    "H.N.H.N.H",
+    ".N.H.N.H.",
+    "N.H.N.H.N"
+  ],
+  "83": [
+    "H.NN.NN.H",
+    "NN.HNN.HN",
+    ".NH.N.HN.",
+    "N.NN.HN.N",
+    "HN.NHN.NH",
+    ".NN.N.NH.",
+    "N.HN.NH.N"
+  ],
+  "91": [
+    "...NHN...",
+    "..NHNNN..",
+    ".NHNNNHN.",
+    "NHNNNHNNN",
+    "HNNNHNNNH",
+    "NNNHNNNHN",
+    "NNHNNNHNN",
+    "NHNNNHNNN"
+  ],
+  "92": [
+    "H.N.H.N.H",
+    ".N.H.N.H.",
+    "N.H.N.H.N",
+    ".H.N.H.N.",
+    "H.N.H.N.H",
+    ".N.H.N.H.",
+    "N.H.N.H.N",
+    ".H.N.H.N."
+  ],
+  "93": [
+    "H.NN.NN.H",
+    "NN.HNN.HN",
+    ".NH.N.HN.",
+    "N.NN.HN.N",
+    "HN.NHN.NH",
+    ".NN.N.NH.",
+    "N.HN.NH.N",
+    "NH.NNH.NN"
+  ]
+}

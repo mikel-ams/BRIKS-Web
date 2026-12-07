@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "step": "home neutral focus",
+      "mode": "menu",
+      "title": "",
+      "hud": "CAPÍTULO 01",
+      "level": "01 / 100"
+    },
+    {
+      "step": "keyboard navigation retained",
+      "mode": "menu",
+      "title": "",
+      "hud": "CAPÍTULO 01",
+      "level": "01 / 100"
+    },
+    {
+      "step": "abandon confirmation freezes transition",
+      "mode": "game",
+      "title": "ABANDONAR BOSS RUSH",
+      "hud": "BOSS RUSH",
+      "level": "JEFE 01 / 10 · 00:00"
+    },
+    {
+      "step": "cancel exit",
+      "mode": "game",
+      "title": "SIGUIENTE JEFE",
+      "hud": "BOSS RUSH",
+      "level": "JEFE 01 / 10 · 00:00"
+    },
+    {
+      "step": "manual continuation preserves progress",
+      "mode": "game",
+      "title": "SIGUIENTE JEFE",
+      "hud": "BOSS RUSH",
+      "level": "JEFE 02 / 10 · 00:00"
+    },
+    {
+      "step": "no duplicate advance",
+      "mode": "game",
+      "title": "SIGUIENTE JEFE",
+      "hud": "BOSS RUSH",
+      "level": "JEFE 02 / 10 · 00:00"
+    },
+    {
+      "step": "automatic continuation",
+      "mode": "game",
+      "title": "SIGUIENTE JEFE",
+      "hud": "BOSS RUSH",
+      "level": "JEFE 03 / 10 · 00:00"
+    },
+    {
+      "step": "escape safe",
+      "mode": "game",
+      "title": "SIGUIENTE JEFE",
+      "hud": "BOSS RUSH",
+      "level": "JEFE 03 / 10 · 00:00"
+    },
+    {
+      "step": "confirmed exit returns neutral focus",
+      "mode": "menu",
+      "title": "ABANDONAR BOSS RUSH",
+      "hud": "CAPÍTULO 01",
+      "level": "01 / 100"
+    },
+    {
+      "step": "armored bonus displayed",
+      "mode": "game",
+      "title": "JUGAR",
+      "hud": "CAPÍTULO 01",
+      "level": "01 / 100"
+    },
+    {
+      "step": "penalty bonus displayed and effect applied",
+      "mode": "game",
+      "title": "JUGAR",
+      "hud": "CAPÍTULO 01",
+      "level": "01 / 100"
+    }
+  ],
+  "errors": []
+}

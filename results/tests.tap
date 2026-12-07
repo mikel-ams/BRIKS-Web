@@ -1,0 +1,648 @@
+
+> test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: persistence preserves legacy keys, write results and reset guards
+ok 1 - persistence preserves legacy keys, write results and reset guards
+  ---
+  duration_ms: 3.178563
+  type: 'test'
+  ...
+# Subtest: session exposes game score/lives and preserves mode and level through end
+ok 2 - session exposes game score/lives and preserves mode and level through end
+  ---
+  duration_ms: 0.510059
+  type: 'test'
+  ...
+# Subtest: main delegates all writes to the persistence adapter
+ok 3 - main delegates all writes to the persistence adapter
+  ---
+  duration_ms: 8.661393
+  type: 'test'
+  ...
+# Subtest: mode registry retains campaign, endless, marathon and timeattack HUD and result labels
+ok 4 - mode registry retains campaign, endless, marathon and timeattack HUD and result labels
+  ---
+  duration_ms: 1.700865
+  type: 'test'
+  ...
+# Subtest: router owns screen state, dataset mode and transition rendering
+ok 5 - router owns screen state, dataset mode and transition rendering
+  ---
+  duration_ms: 0.615326
+  type: 'test'
+  ...
+# Subtest: main delegates screen state and dataset mode to router
+ok 6 - main delegates screen state and dataset mode to router
+  ---
+  duration_ms: 7.10415
+  type: 'test'
+  ...
+# Subtest: event hub preserves subscription order and supports named and wildcard listeners
+ok 7 - event hub preserves subscription order and supports named and wildcard listeners
+  ---
+  duration_ms: 0.763112
+  type: 'test'
+  ...
+# Subtest: physics emitter delegates dispatch to event hub
+ok 8 - physics emitter delegates dispatch to event hub
+  ---
+  duration_ms: 8.339231
+  type: 'test'
+  ...
+# Subtest: centralized balance constants retain the 1.14.4 values
+ok 9 - centralized balance constants retain the 1.14.4 values
+  ---
+  duration_ms: 1.666806
+  type: 'test'
+  ...
+# Subtest: physics facade composes extracted ball, rules and effects modules
+ok 10 - physics facade composes extracted ball, rules and effects modules
+  ---
+  duration_ms: 2.458704
+  type: 'test'
+  ...
+# Subtest: Spanish string catalog resolves keys and preserves unknown-key fallback
+ok 11 - Spanish string catalog resolves keys and preserves unknown-key fallback
+  ---
+  duration_ms: 0.44336
+  type: 'test'
+  ...
+# Subtest: armor H awards +200 only on destruction, independent of combo; other block types unchanged
+ok 12 - armor H awards +200 only on destruction, independent of combo; other block types unchanged
+  ---
+  duration_ms: 3.84147
+  type: 'test'
+  ...
+# Subtest: armor bonus also works with fire and forced destruction, one event per block
+ok 13 - armor bonus also works with fire and forced destruction, one event per block
+  ---
+  duration_ms: 0.455426
+  type: 'test'
+  ...
+# Subtest: actual penalty pickups award points once, retain effect and do not increase combo
+ok 14 - actual penalty pickups award points once, retain effect and do not increase combo
+  ---
+  duration_ms: 3.600508
+  type: 'test'
+  ...
+# Subtest: shield protects effect but pickup still earns bonus; direct penalties, missed capsules and positive powers do not
+ok 15 - shield protects effect but pickup still earns bonus; direct penalties, missed capsules and positive powers do not
+  ---
+  duration_ms: 0.779687
+  type: 'test'
+  ...
+# Subtest: fatal drain grants points before over, timeattack loss callback retains penalty and score
+ok 16 - fatal drain grants points before over, timeattack loss callback retains penalty and score
+  ---
+  duration_ms: 0.548597
+  type: 'test'
+  ...
+# Subtest: bonus telemetry and guide match awarded points, restart clears temporary bonus
+ok 17 - bonus telemetry and guide match awarded points, restart clears temporary bonus
+  ---
+  duration_ms: 1.709374
+  type: 'test'
+  ...
+# BOSS RUSH automatic scenarios: [{"boss":1,"ticks":7200,"state":"play","hp":17.75,"lives":4},{"boss":2,"ticks":7200,"state":"play","hp":17,"lives":3},{"boss":3,"ticks":7200,"state":"play","hp":21.25,"lives":3},{"boss":4,"ticks":7200,"state":"play","hp":32,"lives":3},{"boss":5,"ticks":7200,"state":"play","hp":28,"lives":3},{"boss":6,"ticks":7200,"state":"play","hp":30.5,"lives":3},{"boss":7,"ticks":7200,"state":"play","hp":35.25,"lives":3},{"boss":8,"ticks":7200,"state":"play","hp":40.75,"lives":3},{"boss":9,"ticks":7200,"state":"play","hp":47,"lives":3},{"boss":10,"ticks":7200,"state":"play","hp":45.5,"lives":3}]
+# Subtest: calendar: exactly 365 previous UTC dates, boundaries, leap day and month navigation
+ok 18 - calendar: exactly 365 previous UTC dates, boundaries, leap day and month navigation
+  ---
+  duration_ms: 10.338915
+  type: 'test'
+  ...
+# Subtest: historical play uses original map, allows replay without changing official attempt or streak
+ok 19 - historical play uses original map, allows replay without changing official attempt or streak
+  ---
+  duration_ms: 16.01763
+  type: 'test'
+  ...
+# Subtest: history migrates prior official result on next attempt; retains best and rejects malformed records
+ok 20 - history migrates prior official result on next attempt; retains best and rejects malformed records
+  ---
+  duration_ms: 2106.202259
+  type: 'test'
+  ...
+# Subtest: archive can only start on historical dates, not today, future or older than 365 days
+ok 21 - archive can only start on historical dates, not today, future or older than 365 days
+  ---
+  duration_ms: 1.77428
+  type: 'test'
+  ...
+# Subtest: Boss Rush: ten validated campaign arenas, real engine defeat, cumulative score/lives, 3s transition, final result and records
+ok 22 - Boss Rush: ten validated campaign arenas, real engine defeat, cumulative score/lives, 3s transition, final result and records
+  ---
+  duration_ms: 69.499244
+  type: 'test'
+  ...
+# Subtest: Boss Rush: three losses end the run, clock excludes paused and cinematic time, restart starts from boss 1
+ok 23 - Boss Rush: three losses end the run, clock excludes paused and cinematic time, restart starts from boss 1
+  ---
+  duration_ms: 0.965373
+  type: 'test'
+  ...
+# Subtest: Boss Rush: automatic player exercises all ten arenas for up to 60s each, finite values
+ok 24 - Boss Rush: automatic player exercises all ten arenas for up to 60s each, finite values
+  ---
+  duration_ms: 1644.94426
+  type: 'test'
+  ...
+# Subtest: calendar history belongs to backup and reset contracts
+ok 25 - calendar history belongs to backup and reset contracts
+  ---
+  duration_ms: 20.721836
+  type: 'test'
+  ...
+# Subtest: Boss Rush keeps life capsules available but no automatic life for a defeated boss
+ok 26 - Boss Rush keeps life capsules available but no automatic life for a defeated boss
+  ---
+  duration_ms: 1.353848
+  type: 'test'
+  ...
+# 148 actual scenarios: 37 bonus events, 7500 additional points.
+# Subtest: 1.14.4: deterministic parity excluding approved score bonuses (test-only projection)
+ok 27 - 1.14.4: deterministic parity excluding approved score bonuses (test-only projection)
+  ---
+  duration_ms: 9108.580078
+  type: 'test'
+  ...
+# Subtest: 148 actual scoring scenarios: only approved bonuses increase totals, all other measured outcomes unchanged
+ok 28 - 148 actual scoring scenarios: only approved bonuses increase totals, all other measured outcomes unchanged
+  ---
+  duration_ms: 3989.922652
+  type: 'test'
+  ...
+# Subtest: daily UTC cutoff, stable map, validated calendar year
+ok 29 - daily UTC cutoff, stable map, validated calendar year
+  ---
+  duration_ms: 110.4546
+  type: 'test'
+  ...
+# Subtest: daily reserves once, rejects rollback and failed save; next UTC day allowed
+ok 30 - daily reserves once, rejects rollback and failed save; next UTC day allowed
+  ---
+  duration_ms: 2.100746
+  type: 'test'
+  ...
+# Subtest: daily uses reproducible launches and drops and disables skip
+ok 31 - daily uses reproducible launches and drops and disables skip
+  ---
+  duration_ms: 4.011384
+  type: 'test'
+  ...
+# Subtest: daily completion persists once, counts stars and streak without campaign writes
+ok 32 - daily completion persists once, counts stars and streak without campaign writes
+  ---
+  duration_ms: 16.422
+  type: 'test'
+  ...
+# Subtest: daily defeat, abandon, interrupted reload and older run cannot overwrite tomorrow
+ok 33 - daily defeat, abandon, interrupted reload and older run cannot overwrite tomorrow
+  ---
+  duration_ms: 1.604807
+  type: 'test'
+  ...
+# Subtest: shared result is compact and never splits emoji surrogate pairs
+ok 34 - shared result is compact and never splits emoji surrogate pairs
+  ---
+  duration_ms: 0.4661
+  type: 'test'
+  ...
+# Subtest: daily automatic player reaches terminal or bounded time with finite state
+ok 35 - daily automatic player reaches terminal or bounded time with finite state
+  ---
+  duration_ms: 379.368233
+  type: 'test'
+  ...
+# Subtest: timeattack waits for launch, keeps countdown after loss, pauses, and terminates once
+ok 36 - timeattack waits for launch, keeps countdown after loss, pauses, and terminates once
+  ---
+  duration_ms: 74.783961
+  type: 'test'
+  ...
+# Subtest: timeattack and daily select real seeded Atlas locations, previous campaign unaffected
+ok 37 - timeattack and daily select real seeded Atlas locations, previous campaign unaffected
+  ---
+  duration_ms: 0.889943
+  type: 'test'
+  ...
+# Subtest: water reflections stay localized, move horizontally, respect shore mask, stop at rest
+ok 38 - water reflections stay localized, move horizontally, respect shore mask, stop at rest
+  ---
+  duration_ms: 0.933296
+  type: 'test'
+  ...
+# Subtest: legacy trail setting normalizes to long without changing other preferences
+ok 39 - legacy trail setting normalizes to long without changing other preferences
+  ---
+  duration_ms: 0.289251
+  type: 'test'
+  ...
+# Subtest: mode-specific achievements unlock exactly once without altering legacy counters
+ok 40 - mode-specific achievements unlock exactly once without altering legacy counters
+  ---
+  duration_ms: 8.54902
+  type: 'test'
+  ...
+# Subtest: all seven modes are active, and invalid/prototype IDs are rejected
+ok 41 - all seven modes are active, and invalid/prototype IDs are rejected
+  ---
+  duration_ms: 4.024521
+  type: 'test'
+  ...
+# Subtest: run state belongs to session and is retained across levels but reset on new run
+ok 42 - run state belongs to session and is retained across levels but reset on new run
+  ---
+  duration_ms: 0.50376
+  type: 'test'
+  ...
+# Subtest: loss policy substitutes cost on ball and drain without reducing lives; shield protects drain
+ok 43 - loss policy substitutes cost on ball and drain without reducing lives; shield protects drain
+  ---
+  duration_ms: 5.56249
+  type: 'test'
+  ...
+# Subtest: loss callback can terminate immediately without respawn or repeated terminal events
+ok 44 - loss callback can terminate immediately without respawn or repeated terminal events
+  ---
+  duration_ms: 0.862076
+  type: 'test'
+  ...
+# Subtest: boss victory policy gives fixed reward, no life, waits cinematic, then clears with auxiliary blocks
+ok 45 - boss victory policy gives fixed reward, no life, waits cinematic, then clears with auxiliary blocks
+  ---
+  duration_ms: 35.384223
+  type: 'test'
+  ...
+# Subtest: seeded mode streams are reproducible and restart retains policy; default load clears it
+ok 46 - seeded mode streams are reproducible and restart retains policy; default load clears it
+  ---
+  duration_ms: 1.915682
+  type: 'test'
+  ...
+# Subtest: excluded powerups cannot be drawn or applied
+ok 47 - excluded powerups cannot be drawn or applied
+  ---
+  duration_ms: 50.732189
+  type: 'test'
+  ...
+# Subtest: telemetry recognizes all future modes without mutating legacy counters or creating unused buckets
+ok 48 - telemetry recognizes all future modes without mutating legacy counters or creating unused buckets
+  ---
+  duration_ms: 3.175879
+  type: 'test'
+  ...
+# Subtest: timeattack mode runs a logical countdown, penalizes losses by five seconds, and records best blocks
+ok 49 - timeattack mode runs a logical countdown, penalizes losses by five seconds, and records best blocks
+  ---
+  duration_ms: 2.781887
+  type: 'test'
+  ...
+# Subtest: timeattack summary and next-action hooks expose the single-run UX
+ok 50 - timeattack summary and next-action hooks expose the single-run UX
+  ---
+  duration_ms: 1.001634
+  type: 'test'
+  ...
+# Subtest: validated mode persistence preserves write return and blocks writes during restore
+ok 51 - validated mode persistence preserves write return and blocks writes during restore
+  ---
+  duration_ms: 0.421449
+  type: 'test'
+  ...
+# Subtest: backup/recovery include new scalar and structured records; invalid daily dates rejected
+ok 52 - backup/recovery include new scalar and structured records; invalid daily dates rejected
+  ---
+  duration_ms: 2.164639
+  type: 'test'
+  ...
+# Subtest: router classifies future boss transition as game screen
+ok 53 - router classifies future boss transition as game screen
+  ---
+  duration_ms: 0.24205
+  type: 'test'
+  ...
+# Subtest: runtime fixed-step hook receives prior state and runs before terminal dispatch; pause freezes it
+ok 54 - runtime fixed-step hook receives prior state and runs before terminal dispatch; pause freezes it
+  ---
+  duration_ms: 1.681186
+  type: 'test'
+  ...
+# Ghost maximum interpolation error 0.022212704792551108 bytes 111954 samples 10489
+# Subtest: ghost interpolation reconstructs every 120 Hz position and width within 0.5 logical units
+ok 55 - ghost interpolation reconstructs every 120 Hz position and width within 0.5 logical units
+  ---
+  duration_ms: 240.936704
+  type: 'test'
+  ...
+# Subtest: ghost overflow fails safely, corrupted records rejected, global storage bounded with oldest eviction
+ok 56 - ghost overflow fails safely, corrupted records rejected, global storage bounded with oldest eviction
+  ---
+  duration_ms: 2266.801845
+  type: 'test'
+  ...
+# Subtest: campaign records completed level delta only, ghost playback does not modify progression or best recording
+ok 57 - campaign records completed level delta only, ghost playback does not modify progression or best recording
+  ---
+  duration_ms: 18.690632
+  type: 'test'
+  ...
+# Subtest: monthly trophies: leap year, three phases, no duplicate credit, alternating art, retained beyond history
+ok 58 - monthly trophies: leap year, three phases, no duplicate credit, alternating art, retained beyond history
+  ---
+  duration_ms: 1943.549533
+  type: 'test'
+  ...
+# Subtest: next pending challenge uses distinct past date, skips clears, preserves official attempt, stops if archive complete
+ok 59 - next pending challenge uses distinct past date, skips clears, preserves official attempt, stops if archive complete
+  ---
+  duration_ms: 26.027408
+  type: 'test'
+  ...
+# Subtest: migration reads existing daily history and monthly and ghost records survive backup and reset
+ok 60 - migration reads existing daily history and monthly and ghost records survive backup and reset
+  ---
+  duration_ms: 5.015827
+  type: 'test'
+  ...
+# Subtest: BUG-001: stop cancels queued frame and is idempotent
+ok 61 - BUG-001: stop cancels queued frame and is idempotent
+  ---
+  duration_ms: 2.355776
+  type: 'test'
+  ...
+# Subtest: BUG-001: stop called inside update prevents draw/reschedule
+ok 62 - BUG-001: stop called inside update prevents draw/reschedule
+  ---
+  duration_ms: 0.29255
+  type: 'test'
+  ...
+# Subtest: BUG-001: stop before first frame
+ok 63 - BUG-001: stop before first frame
+  ---
+  duration_ms: 0.277343
+  type: 'test'
+  ...
+# Subtest: BUG-002: partial restore preserves progress, score, other settings and foreign keys
+ok 64 - BUG-002: partial restore preserves progress, score, other settings and foreign keys
+  ---
+  duration_ms: 1.833649
+  type: 'test'
+  ...
+# Subtest: BUG-002: recovery is saved and exportable
+ok 65 - BUG-002: recovery is saved and exportable
+  ---
+  duration_ms: 0.410815
+  type: 'test'
+  ...
+# Subtest: BUG-002: quota error before recovery leaves live keys untouched
+ok 66 - BUG-002: quota error before recovery leaves live keys untouched
+  ---
+  duration_ms: 0.460649
+  type: 'test'
+  ...
+# Subtest: BUG-002: write failure halfway rolls back prior keys
+ok 67 - BUG-002: write failure halfway rolls back prior keys
+  ---
+  duration_ms: 0.498332
+  type: 'test'
+  ...
+# Subtest: Backup: invalid value does not mutate storage
+ok 68 - Backup: invalid value does not mutate storage
+  ---
+  duration_ms: 0.450502
+  type: 'test'
+  ...
+# Subtest: Backup: version 1 roundtrip retains all known valid categories
+ok 69 - Backup: version 1 roundtrip retains all known valid categories
+  ---
+  duration_ms: 1.292283
+  type: 'test'
+  ...
+# Subtest: BUG-003: laser and cannon coexist, retain ammo and emit both shot types
+ok 70 - BUG-003: laser and cannon coexist, retain ammo and emit both shot types
+  ---
+  duration_ms: 12.52363
+  type: 'test'
+  ...
+# Subtest: BUG-004: repair handles malformed input safely
+ok 71 - BUG-004: repair handles malformed input safely
+  ---
+  duration_ms: 0.625092
+  type: 'test'
+  ...
+# Subtest: BUG-004: valid maps are unchanged and repair sealed maps
+ok 72 - BUG-004: valid maps are unchanged and repair sealed maps
+  ---
+  duration_ms: 0.18848
+  type: 'test'
+  ...
+# Subtest: BUG-005: restart restores score/lives at entry, clears powers, preserves map
+ok 73 - BUG-005: restart restores score/lives at entry, clears powers, preserves map
+  ---
+  duration_ms: 0.655086
+  type: 'test'
+  ...
+# Subtest: BUG-005: new run resets score and lives; advance preserves totals
+ok 74 - BUG-005: new run resets score and lives; advance preserves totals
+  ---
+  duration_ms: 0.527732
+  type: 'test'
+  ...
+# Subtest: Settings: same defaults and validation on loading and backup
+ok 75 - Settings: same defaults and validation on loading and backup
+  ---
+  duration_ms: 0.832239
+  type: 'test'
+  ...
+# Subtest: Input: abort old listeners, keyboard launches once after canvas rebind
+ok 76 - Input: abort old listeners, keyboard launches once after canvas rebind
+  ---
+  duration_ms: 20.441008
+  type: 'test'
+  ...
+# Subtest: Campaign: 100 levels valid, all 10 bosses present
+ok 77 - Campaign: 100 levels valid, all 10 bosses present
+  ---
+  duration_ms: 15.135718
+  type: 'test'
+  ...
+# Subtest: Endless: 100 actual generated maps, deterministic with equal seed/skill
+ok 78 - Endless: 100 actual generated maps, deterministic with equal seed/skill
+  ---
+  duration_ms: 365.372511
+  type: 'test'
+  ...
+# Subtest: Endless: fallback service works in Node with no browser Worker
+ok 79 - Endless: fallback service works in Node with no browser Worker
+  ---
+  duration_ms: 7.980952
+  type: 'test'
+  ...
+# Subtest: Marathon: a cleared row rebuilds using real motor
+ok 80 - Marathon: a cleared row rebuilds using real motor
+  ---
+  duration_ms: 5.598305
+  type: 'test'
+  ...
+# Subtest: Real motor: 30 simulated seconds in each game mode, finite state
+ok 81 - Real motor: 30 simulated seconds in each game mode, finite state
+  ---
+  duration_ms: 449.216822
+  type: 'test'
+  ...
+# Subtest: Second pass: sparse arrays rejected without throwing and safely repaired
+ok 82 - Second pass: sparse arrays rejected without throwing and safely repaired
+  ---
+  duration_ms: 0.617505
+  type: 'test'
+  ...
+# Subtest: Second pass: empty previous storage does not produce unusable recovery export
+ok 83 - Second pass: empty previous storage does not produce unusable recovery export
+  ---
+  duration_ms: 0.442683
+  type: 'test'
+  ...
+# Subtest: Second pass: import actual main module and all eager dependencies
+ok 84 - Second pass: import actual main module and all eager dependencies
+  ---
+  duration_ms: 100.390049
+  type: 'test'
+  ...
+# Time Attack automatic: {"ticks":11266,"state":"clear","score":6100,"remaining":26.116666666624262,"blocks":42,"lost":0}
+# Subtest: RC: official result remains readable if archive write fails; trophy can recover from official result
+ok 85 - RC: official result remains readable if archive write fails; trophy can recover from official result
+  ---
+  duration_ms: 14.831649
+  type: 'test'
+  ...
+# Subtest: RC: failed historical archive never overwrites official result or streak
+ok 86 - RC: failed historical archive never overwrites official result or streak
+  ---
+  duration_ms: 2.192963
+  type: 'test'
+  ...
+# Subtest: RC: completed Time Attack maps use blocks then effective time as tie-break, preserving earlier scores
+ok 87 - RC: completed Time Attack maps use blocks then effective time as tie-break, preserving earlier scores
+  ---
+  duration_ms: 3.7692
+  type: 'test'
+  ...
+# Subtest: RC: 256 generated Time Attack arenas validate, replay their seeds, and have nonzero targets
+ok 88 - RC: 256 generated Time Attack arenas validate, replay their seeds, and have nonzero targets
+  ---
+  duration_ms: 75.245514
+  type: 'test'
+  ...
+# Subtest: RC: Time Attack full fixed-step simulation with automatic paddle, timer/lives and finite state
+ok 89 - RC: Time Attack full fixed-step simulation with automatic paddle, timer/lives and finite state
+  ---
+  duration_ms: 440.88536
+  type: 'test'
+  ...
+# Subtest: game reset keeps preferences only and removes unlockable skin
+ok 90 - game reset keeps preferences only and removes unlockable skin
+  ---
+  duration_ms: 7.508371
+  type: 'test'
+  ...
+# Subtest: factory reset removes all BRIKS data except generation marker; leaves other apps untouched
+ok 91 - factory reset removes all BRIKS data except generation marker; leaves other apps untouched
+  ---
+  duration_ms: 0.497833
+  type: 'test'
+  ...
+# Subtest: empty reset returns to level one, zero scores, counters, no history
+ok 92 - empty reset returns to level one, zero scores, counters, no history
+  ---
+  duration_ms: 1.500622
+  type: 'test'
+  ...
+# Subtest: stale writer cannot resurrect progress; new page can save
+ok 93 - stale writer cannot resurrect progress; new page can save
+  ---
+  duration_ms: 15.829585
+  type: 'test'
+  ...
+# Subtest: failed deletion rolls back all data
+ok 94 - failed deletion rolls back all data
+  ---
+  duration_ms: 1.396698
+  type: 'test'
+  ...
+# Subtest: failed marker write rolls back settings and progress
+ok 95 - failed marker write rolls back settings and progress
+  ---
+  duration_ms: 0.505786
+  type: 'test'
+  ...
+# Subtest: invalid kind leaves data unchanged
+ok 96 - invalid kind leaves data unchanged
+  ---
+  duration_ms: 0.35588
+  type: 'test'
+  ...
+# Subtest: successive resets use distinct generations
+ok 97 - successive resets use distinct generations
+  ---
+  duration_ms: 0.266035
+  type: 'test'
+  ...
+# Subtest: SW: install precaches verified release, does not force takeover, activates within scope
+ok 98 - SW: install precaches verified release, does not force takeover, activates within scope
+  ---
+  duration_ms: 74.728851
+  type: 'test'
+  ...
+# Subtest: SW: rejects mixed assets and preserves old bytes on refresh; failed install remains empty
+ok 99 - SW: rejects mixed assets and preserves old bytes on refresh; failed install remains empty
+  ---
+  duration_ms: 152.324875
+  type: 'test'
+  ...
+# Subtest: SW: optional image fetched on demand; quota error does not block response; arbitrary local URL bypasses
+ok 100 - SW: optional image fetched on demand; quota error does not block response; arbitrary local URL bypasses
+  ---
+  duration_ms: 29.808799
+  type: 'test'
+  ...
+# Subtest: SW: missing required resource does not accept wrong server bytes
+ok 101 - SW: missing required resource does not accept wrong server bytes
+  ---
+  duration_ms: 25.61902
+  type: 'test'
+  ...
+# Subtest: SW: stalled cache operation times out and a subsequent repair can succeed
+ok 102 - SW: stalled cache operation times out and a subsequent repair can succeed
+  ---
+  duration_ms: 37.681073
+  type: 'test'
+  ...
+# Subtest: SW: 1.9.6 stays installed until activation, then verified new HUD art and tips are available offline
+ok 103 - SW: 1.9.6 stays installed until activation, then verified new HUD art and tips are available offline
+  ---
+  duration_ms: 23.987151
+  type: 'test'
+  ...
+# Subtest: SW: activation is explicit and refused when two BRIKS windows exist
+ok 104 - SW: activation is explicit and refused when two BRIKS windows exist
+  ---
+  duration_ms: 18.081212
+  type: 'test'
+  ...
+# Subtest: SW: stale requests and wrong client cannot force activation
+ok 105 - SW: stale requests and wrong client cannot force activation
+  ---
+  duration_ms: 1.602899
+  type: 'test'
+  ...
+1..105
+# tests 105
+# suites 0
+# pass 105
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13460.857803

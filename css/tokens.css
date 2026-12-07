@@ -1,0 +1,113 @@
+/* Custom properties: original cascade order retained. */
+:root {
+  --accent: #ffcc55;
+  --pink: #ff577d;
+  --mint: #59edc1;
+  --bg: #101321;
+  --panel: #171b2b;
+  --line: #3a4055;
+}
+body[data-palette=neon] {
+  --accent: #b9ff54;
+  --pink: #fc54ea;
+  --mint: #48eaff;
+  --bg: #100d21;
+  --panel: #1d1434;
+  --line: #51426d;
+}
+:root {
+  --bezel: #080a12;
+  --ink: #303c52;
+  --paper: #f5f1e5;
+  --ui-shadow: #03040a;
+  --ui-line: #080a11;
+  --ui-panel: #22283a;
+  --muted: #c8cddd;
+  --ui-ease: cubic-bezier(.2,.8,.2,1);
+}
+body[data-palette=neon] {
+  --paper: #f1efff;
+  --ui-panel: #302047;
+  --muted: #d1c6e4;
+}
+body[data-ui-theme='light'] {
+  --ink: #303c52;
+  --paper: #f7f7fb;
+  --ui-shadow: #b7bfd3;
+  --ui-line: #cfd5e3;
+  --ui-panel: #ffffff;
+  --muted: #535c71;
+}
+:root {
+  --scroll-track: #141827;
+  --scroll-thumb: var(--accent);
+}
+#settings input[type=range] {
+  --range-fill: 0%;
+}
+body {
+  --ui-text: #f5f4fa;
+  --ui-muted: #c6cbdc;
+  --ui-accent-text: var(--accent);
+  --ui-surface: #22283a;
+  --ui-outline: #46536a;
+  --ui-focus: #48eaff;
+  --ui-radius: 6px;
+}
+body[data-palette=neon] {
+  --ui-surface: #302047;
+}
+body[data-ui-theme=light] {
+  --ui-text: #171c2e;
+  --ui-muted: #4c556b;
+  --ui-surface: #fff;
+  --ui-outline: #46536a;
+  --ui-focus: #1859aa;
+  --scroll-track: #e0e5ef;
+  --scroll-thumb: #596783;
+  --line: #cbd2e0;
+}
+body[data-palette=amber] {
+  --accent: #ffcc80;
+  --pink: #e87c51;
+  --mint: #ffe09b;
+  --ui-surface: #39281d;
+  --ui-panel: #39281d;
+  --ui-focus: #ffcc80;
+}
+body[data-palette=frost] {
+  --accent: #a0e8ff;
+  --pink: #978cff;
+  --mint: #b5f5f7;
+  --ui-surface: #20364b;
+  --ui-panel: #20364b;
+  --ui-focus: #a0e8ff;
+}
+body[data-ui-theme=light][data-palette=amber] {
+  --ui-surface: #fff;
+  --ui-panel: #fff;
+  --ui-focus: #75420d;
+}
+body[data-ui-theme=light][data-palette=frost] {
+  --ui-surface: #fff;
+  --ui-panel: #fff;
+  --ui-focus: #17546e;
+}
+body[data-palette=amber] {
+  --bg: #17100d;
+  --panel: #39281d;
+  --line: #68482b;
+}
+body[data-palette=frost] {
+  --bg: #0b1726;
+  --panel: #20364b;
+  --line: #32586e;
+}
+
+/* Theme controls surfaces, not the palette's chromatic accents. */
+body[data-ui-theme=light] {
+  --ui-surface: #fff; --ui-panel: #fff; --ui-text: #171c2e;
+  --ui-accent-text: var(--accent); --ui-focus: var(--mint);
+  --ui-accent-plate: #303c52;
+}
+body[data-ui-theme=dark] { --ui-accent-plate: transparent; }
