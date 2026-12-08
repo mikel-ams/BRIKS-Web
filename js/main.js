@@ -2,12 +2,14 @@ import { renderDailyTrophies } from './ui/daily-trophies.js';
 import { rushClock } from './game/bossrush.js';
 import { renderDailyCalendar } from './ui/daily-calendar.js';
 import { archivedDate, calendarRecord, shiftDate, nextPendingDaily } from './game/daily-calendar.js';
-import { dailyDate, dailySummary, currentStreak, dailyAvailable, readDailyResult, withDailyLock, copyDailyResult } from './game/daily.js';
+import { dailyDate, dailySummary, currentStreak, dailyAvailable, readDailyResult, reconcileDaily, withDailyLock, copyDailyResult } from './game/daily.js';
 import { t } from './i18n/t.js';
 import { Telemetry } from './game/telemetry.js';
 import { initTitleGame } from './ui/title-game.js';
 import { AttractMode } from './game/attract.js';
 import { ImpactTypography } from './ui/impact.js';
+import { ScorePopups } from './ui/score-popups.js';
+import { LifeFeedback } from './ui/hud-feedback.js';
 import { dropdown } from './ui/controls.js';
 import { initSettingsUI } from './ui/settings.js';
 import { initAutoUpdate } from './ui/auto-update.js';
@@ -26,13 +28,13 @@ import { announce, dismissIntro } from './ui/chapter-banner.js';
 import { Game } from './engine/physics.js';
 import { startRuntime } from './app/runtime.js';
 import { settings, set } from './core/settings.js';
-import { resetData, RESET_KEY } from './core/storage.js';
+import { resetData, RESET_KEY, storageFailures } from './core/storage.js';
 import { persistence } from './app/persistence.js';
 import { createSession, startSession, endSession } from './app/session.js';
 import { getMode } from './modes/index.js';
 import { createRouter } from './app/router.js';
 import { createEventHub } from './app/events.js';
-import { input } from './core/input.js';
+import { input, activeModal } from './core/input.js';
 import { Gyro } from './core/gyro.js';
 import { CanvasRenderer } from './render/renderer.js';
 import { getLevel, CHAPTERS, levelName } from './game/levels.js';
@@ -46,6 +48,16 @@ import { VERSION } from './core/version.js';
 import { createRenderController } from './render/controller.js';
 export async function start() {
   const router = createRouter({ hide });
+  const storageNotice = () => {
+    const failed = storageFailures();
+    for (const el of document.querySelectorAll('[data-storage-notice]')) {
+      el.hidden = !failed.length;
+      el.textContent = failed.length ? 'No se han podido guardar o leer algunos datos. Comprueba el almacenamiento del navegador y exporta una copia antes de salir.' : '';
+    }
+  };
+  window.addEventListener('briks:storage', storageNotice);
+  storageNotice();
+  await withDailyLock(() => reconcileDaily(persistence));
   const [palettes, hand] = await Promise.all(
     ['data/palettes.json', 'data/levels.json'].map(async (path) => {
       let r = await fetch(path);
@@ -96,7 +108,26 @@ export async function start() {
     toastQueue = [];
   const telemetry = new Telemetry(persistence.read('telemetry', {}));
   function saveArcade() {
-    if (!persistence.restoring) persistence.saveTelemetry(telemetry.data);
+    if (persistence.restoring) return;
+    const failed = new Set(storageFailures());
+    if (failed.has('write:settings')) persistence.saveSettings(settings);
+    // Retry monotonic campaign saves using the latest durable value; never queue old snapshots.
+    if (failed.has('write:progress')) {
+      progress = Math.max(progress, Number(persistence.read('progress', 1)) || 1);
+      persistence.saveProgress(progress);
+    }
+    if (failed.has('write:best')) {
+      best = Math.max(best, Number(persistence.read('best', 0)) || 0);
+      persistence.saveBest(best);
+    }
+    if (failed.has('write:records')) {
+      const saved = persistence.read('records', {}) || {};
+      for (const [k,v] of Object.entries(saved))
+        if (/^(?:[1-9]|[1-9]\d|100)$/.test(k) && Number.isInteger(v) && v >= 0 && v <= 3)
+          records[k] = Math.max(records[k] || 0, v);
+      persistence.saveRecords(records);
+    }
+    persistence.saveTelemetry(telemetry.data);
     if (!persistence.restoring && persistence.dirty) {
       if (persistence.saveArcade(arcade)) persistence.clearDirty();
     }
@@ -109,6 +140,7 @@ export async function start() {
     }
   }
   function trackArcade(e, detail) {
+    if (e === 'score') return;
     noteAchievements(track(arcade, e, g, session.mode, seedMode, detail));
     persistence.markDirty();
   }
@@ -119,6 +151,8 @@ export async function start() {
     getLevel(level, 'campaign', hand, director),
   );
   const impact = new ImpactTypography($('impactLayer'), settings);
+  const scorePopups = new ScorePopups($('scoreLayer'));
+  const lifeFeedback = new LifeFeedback($('lifeFeedbackLayer'), { reducedMotion: reducedMotion.matches });
   const attractActive = () =>
     settings.attractMode &&
     ['home', 'arcade', 'levels', 'seed', 'playMenu', 'info'].includes(
@@ -157,6 +191,9 @@ export async function start() {
   const eventHub = createEventHub();
   eventHub.on('*', (detail, pos, e) => {
     if (router.screen === 'game') impact.game(e, detail, pos, canvas);
+  });
+  eventHub.on('score', (detail, pos) => {
+    if (router.screen === 'game') scorePopups.game(detail, pos, canvas);
   });
   eventHub.on('*', (detail, pos, e) => audio.event(e, detail, pos));
   eventHub.on('*', (detail, pos, e) => telemetry.event(e, detail, g));
@@ -219,6 +256,8 @@ export async function start() {
     telemetry.finish('abandoned', g);
     cancelGeneration();
     impact.clear();
+    scorePopups.clear();
+    lifeFeedback.clear();
     request++;
     pending = null;
     dismissIntro();
@@ -254,7 +293,7 @@ export async function start() {
     panel.classList.remove('show');
     panel.setAttribute('aria-hidden', 'true');
   }
-  function enterGame() {
+  function enterGame({ lifeAnimations = true } = {}) {
     pending = null;
     router.go('game');
     document.querySelector('.controls').hidden = false;
@@ -262,7 +301,7 @@ export async function start() {
     $('pauseBtn').disabled = false;
     gyro.calibrate();
     document.activeElement?.blur();
-    hud(g, getMode(session.mode), session);
+    hud(g, getMode(session.mode), session, lifeAnimations ? lifeFeedback : null);
     announce(g.level, getMode(session.mode).id);
   }
   async function begin(level, kind, reset = true) {
@@ -270,6 +309,8 @@ export async function start() {
     dailyAuto = null;
     if (reset && gameMode.createSeed) seed = gameMode.createSeed();
     impact.clear();
+    scorePopups.clear();
+    lifeFeedback.clear();
     audio.unlock();
     cancelGeneration();
     const ticket = ++request;
@@ -322,7 +363,7 @@ export async function start() {
     gameMode.onStart?.({ game: g, session, run: session.run, persistence, reset });
     telemetry.start(g, session.mode, seedMode);
     if (reset) trackArcade('start');
-    enterGame();
+    enterGame({ lifeAnimations: !reset });
     return true;
   }
   function observeEndless(cleared) {
@@ -726,6 +767,8 @@ export async function start() {
       return;
     dismissIntro();
     impact.clear();
+    scorePopups.clear();
+    lifeFeedback.clear();
     pausedFrom = g.state;
     g.state = 'paused';
     const gameMode = getMode(session.mode);
@@ -772,7 +815,7 @@ export async function start() {
     getMode(session.mode).onStart?.({game:g,session,run:session.run,persistence,reset:false});
     telemetry.start(g, session.mode, seedMode);
     request++;
-    enterGame();
+    enterGame({ lifeAnimations: false });
   }
   function resume() {
     router.go('game');
@@ -857,6 +900,7 @@ export async function start() {
   function end(e) {
     telemetry.finish(e, g);
     dismissIntro();
+    scorePopups.clear();
     record();
     saveArcade();
     $('pauseBtn').disabled = true;
@@ -1021,14 +1065,19 @@ export async function start() {
     });
   }
   const inputActions = {
-    canPlay: () => router.screen === 'game' && !g.bossDeath,
+    canPlay: () => router.screen === 'game' && !g.bossDeath && !activeModal(),
     launch,
     pause: () => {
+      if (activeModal()) return;
       if (router.screen === 'game') pause();
       else if (router.screen === 'paused' && !$('settings').open) resume();
     },
     back: () => {
       if (g.bossDeath || $('applyUpdateDialog').open) return;
+      if ($('resetDialog').open) {
+        $('cancelReset').click();
+        return;
+      }
       if ($('settings').open) {
         if ($('settings').dataset.category) showCategory(null);
         else $('settings').close();
@@ -1121,6 +1170,8 @@ export async function start() {
     gameLoop?.resetClock();
     if (document.hidden) {
       impact.clear();
+      scorePopups.clear();
+      lifeFeedback.clear();
       pause();
       saveArcade();
       audio.silence();
@@ -1156,7 +1207,7 @@ export async function start() {
   });
   window.addEventListener('orientationchange', pause);
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('settings').open) {
+    if (e.key === 'Escape' && !activeModal()) {
       if (router.screen === 'game') pause();
       else if (router.screen === 'paused' && !$('settings').open) resume();
       else if (router.screen === 'transition') {
@@ -1171,7 +1222,7 @@ export async function start() {
     beforeApply: () => {
       saveArcade();
       record();
-      return !persistence.dirty;
+      return !persistence.dirty && !storageFailures().length;
     },
   });
   $('loading').hidden = true;
@@ -1201,7 +1252,7 @@ export async function start() {
       }
     }, attractActive, demo, gyro, renderController,
     getRenderer: () => renderer, getCanvas: () => canvas,
-    palettes, audio, getToastQueue: () => toastQueue,
+    palettes, audio, getToastQueue: () => toastQueue, lifeFeedback,
   }); // Load Three only after the independent game is usable.
   let candidate;
   try {

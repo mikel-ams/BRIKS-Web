@@ -24,7 +24,7 @@ export function dailyAvailable(previous, date = dailyDate()) {
 export function reserveDaily(persistence, level, date = dailyDate()) {
   if (level.date !== date || !dailyAvailable(persistence.readMode('daily', null), date)) return false;
   const previous = persistence.readMode('daily', null);
-  if (previous?.played && previous.date < date) archiveResult(persistence, readDailyResult(previous));
+  if (previous?.played && previous.date < date && !reconcileDaily(persistence, readDailyResult(previous))) return false;
   const record = { date, played: true, status: 'started', seed: level.seed, stars: 0, lost: 0, score: 0, blocks: 0, time: 0 };
   return persistence.saveMode('daily', record);
 }
@@ -67,14 +67,34 @@ export function updateStreak(previous = {}, result) {
   const current = previous.lastDate === yesterday ? (previous.current || 0) + 1 : 1;
   return { current, best: Math.max(current, previous.best || 0), lastDate: result.date, completed: (previous.completed || 0) + 1, threeStars: (previous.threeStars || 0) + Number(result.stars === 3) };
 }
+export function reconcileDaily(persistence, record = persistence.readMode('daily', null)) {
+  if (!record?.played || record.status === 'started') return true;
+  let streakSaved = true;
+  if (record.status === 'clear' && !record.archive) {
+    const previous = persistence.readMode('dailyStreak', {}) || {};
+    const next = updateStreak(previous, record);
+    streakSaved = next === previous || persistence.saveMode('dailyStreak', next);
+  }
+  const archived = archiveResult(persistence, record);
+  return streakSaved && archived;
+}
 export function finishDaily({ game, run, persistence }, status) {
-  if (!run || run.result) return run?.result;
+  if (!run) return;
+  if (run.result) {
+    if (!run.archiveSaved) {
+      const current = persistence.readMode('daily', null);
+      run.archiveSaved = !run.result.archive && current?.date === run.result.date
+        ? reconcileDaily(persistence, current) : archiveResult(persistence, run.result);
+    }
+    return run.result;
+  }
   const level = game.level;
   if (!level?.daily) return;
   const broken = game.blocks.filter(b => !b.alive);
-  const result = { date: level.date, seed: level.seed, played: true, status, stars: status === 'clear' ? stars(game.lost, game.time) : 0,
+  const result = run.pendingResult || { date: level.date, seed: level.seed, played: true, status, stars: status === 'clear' ? stars(game.lost, game.time) : 0,
     lost: game.lost, score: game.score, blocks: broken.length, time: game.time };
-  result.share = formatResult(result, broken.map(b => b.color));
+  if (!run.pendingResult) result.share = formatResult(result, broken.map(b => b.color));
+  run.pendingResult = result;
   if (level.archive) {
     result.archive = true;
     result.share = formatResult(result, broken.map(b => b.color));
@@ -86,12 +106,9 @@ export function finishDaily({ game, run, persistence }, status) {
   // A previous-day run cannot overwrite a newer attempt. Keep its in-session result.
   if (current?.date === result.date && current.status === 'started') {
     if (!persistence.saveMode('daily', result)) return;
-    if (status === 'clear') {
-      const streak = updateStreak(persistence.readMode('dailyStreak', {}) || {}, result);
-      persistence.saveMode('dailyStreak', streak);
-    }
+    run.archiveSaved = reconcileDaily(persistence, result);
   } else if (current?.date <= result.date || !current) return;
-  run.archiveSaved = archiveResult(persistence, result);
+  else run.archiveSaved = archiveResult(persistence, result);
   run.result = result;
   return result;
 }

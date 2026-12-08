@@ -17,8 +17,11 @@ export function archiveResult(persistence, result) {
   const entries = Object.entries(history).sort(([a],[b]) => b.localeCompare(a));
   const newest = entries[0]?.[0] || result.date;
   const saved=persistence.saveMode('dailyHistory', Object.fromEntries(entries.filter(([d]) => d >= shiftDate(newest, -ARCHIVE_DAYS)).slice(0, ARCHIVE_DAYS+1)));
-  if(saved) updateMonthly(persistence,[...Object.values(history),result]);
-  return saved;
+  if (!saved) return false;
+  const results = [...Object.values(history), result];
+  const masks = updateMonthly(persistence, results);
+  return results.every(r => r.status !== 'clear' ||
+    Boolean((masks[r.date.slice(0,7)] || 0) & (1 << (Number(r.date.slice(8))-1))));
 }
 export function calendarRecord(persistence, date, history = persistence.readMode('dailyHistory', {}), last = persistence.readMode('daily', null)) {
   const archived = history?.[date];

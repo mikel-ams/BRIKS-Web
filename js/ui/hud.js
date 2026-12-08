@@ -2,10 +2,19 @@ import { t } from '../i18n/t.js';
 import { POWER_ART } from '../render/power-art.js';
 import { tipFor } from './tips.js';
 import { LABELS } from '../game/powerups.js';
+import { ScoreCounter } from './hud-feedback.js';
 export const $ = (id) => document.getElementById(id);
-export function hud(g, mode, session) {
+const scoreCounters = new WeakMap();
+
+export function hud(g, mode, session, lifeFeedback = null) {
   const labels = mode.hud({ game: g, session, run: session?.run });
-  $('score').textContent = String(g.score).padStart(6, '0');
+  const scoreEl = $('score');
+  let counter = scoreCounters.get(scoreEl);
+  if (!counter) {
+    counter = new ScoreCounter(scoreEl);
+    scoreCounters.set(scoreEl, counter);
+  }
+  counter.update(g.score);
   const right = $('lives'), rightLabel = $('rightHudLabel');
   if (rightLabel) rightLabel.textContent = labels.rightLabel || 'VIDAS';
   if (labels.rightValue !== undefined) {
@@ -16,7 +25,7 @@ export function hud(g, mode, session) {
     right.setAttribute('aria-label', 'Tiempo restante: ' + labels.rightValue);
   } else {
     right.classList.remove('hud-clock', 'urgent');
-    renderLives(right, g.lives);
+    renderLives(right, g.lives, lifeFeedback);
   }
   $('modeLabel').textContent = labels.modeLabel;
   $('levelLabel').textContent = labels.levelLabel;
@@ -127,36 +136,74 @@ export function renderPowers(row, effects) {
   for (const item of existing.values()) item.remove();
   fitPowers(row);
 }
-export function renderLives(el, count) {
+function createHeart(animate = false) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 9 8');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'pixel-heart' + (animate ? ' pixel-heart--enter' : ''));
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  for (const [d, fill] of [
+    ['M1 0h2v1h3V0h2v1h1v4H8v1H7v1H6v1H3V7H2V6H1V5H0V1h1Z', '#741c40'],
+    ['M1 1h2v1h3V1h2v4H7v1H6v1H3V6H2V5H1Z', '#ff577d'],
+    ['M1 1h2v1H2v1H1Z', '#ffe0e8'],
+  ]) {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', fill);
+    svg.append(path);
+  }
+  if (animate) svg.addEventListener('animationend', () => svg.classList.remove('pixel-heart--enter'), { once: true });
+  return svg;
+}
+
+export function renderLives(el, count, feedback = null) {
   const n = Math.max(0, Math.trunc(count));
+  const previous = Number(el.dataset.count);
   if (el.dataset.count === String(n)) return;
+  const oldVisible = Number.isFinite(previous) ? Math.min(5, previous) : 0;
+  const visible = Math.min(5, n);
+  const existing = [...el.querySelectorAll('.pixel-heart')];
+
+  if (!Number.isFinite(previous)) {
+    el.replaceChildren();
+    for (let i = 0; i < visible; i++) el.append(createHeart(false));
+  } else if (n < previous) {
+    const removeCount = Math.max(0, oldVisible - visible);
+    for (let i = 0; i < removeCount; i++) {
+      const heart = existing.pop();
+      if (!heart) break;
+      feedback?.loseHeart(heart);
+      heart.remove();
+    }
+    // For reserves above five, animate a representative heart while the +N count changes.
+    if (!removeCount && previous > 5 && existing.length) {
+      const overflowLoss = Math.min(previous - n, 3);
+      for (let i = 0; i < overflowLoss; i++) feedback?.loseHeart(existing.at(-1));
+    }
+  } else if (n > previous) {
+    for (let i = oldVisible; i < visible; i++) el.append(createHeart(!!feedback));
+  }
+
+  let more = el.querySelector('.life-overflow');
+  if (n > 5) {
+    if (!more) {
+      more = document.createElement('span');
+      more.className = 'life-overflow';
+      el.append(more);
+    }
+    more.textContent = '+' + (n - 5);
+    if (feedback && Number.isFinite(previous) && n > previous) {
+      more.classList.remove('life-overflow--pop');
+      // Restart the short pop without replacing the node.
+      void more.offsetWidth;
+      more.classList.add('life-overflow--pop');
+    }
+  } else if (more) more.remove();
+
   el.dataset.count = String(n);
   el.setAttribute('aria-label', `${n} ${n === 1 ? 'vida' : 'vidas'}`);
-  el.replaceChildren();
-  const ns = 'http://www.w3.org/2000/svg';
-  for (let i = 0; i < Math.min(5, n); i++) {
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 9 8');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', 'pixel-heart');
-    svg.setAttribute('shape-rendering', 'crispEdges');
-    for (const [d, fill] of [
-      ['M1 0h2v1h3V0h2v1h1v4H8v1H7v1H6v1H3V7H2V6H1V5H0V1h1Z', '#741c40'],
-      ['M1 1h2v1h3V1h2v4H7v1H6v1H3V6H2V5H1Z', '#ff577d'],
-      ['M1 1h2v1H2v1H1Z', '#ffe0e8'],
-    ]) {
-      const path = document.createElementNS(ns, 'path');
-      path.setAttribute('d', d);
-      path.setAttribute('fill', fill);
-      svg.append(path);
-    }
-    el.append(svg);
-  }
-  if (n > 5) {
-    const more = document.createElement('span');
-    more.textContent = '+' + (n - 5);
-    el.append(more);
-  }
+  if (Number.isFinite(previous) && n < previous) feedback?.showLost(n);
 }
 
 export function renderBossLife(row, label, boss) {

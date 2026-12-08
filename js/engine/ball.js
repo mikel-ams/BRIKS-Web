@@ -23,6 +23,10 @@ export function updateBalls(game, dt, fx) {
     b.boost = Math.max(0, b.boost || 0);
     b.strike = Math.max(0, (b.strike || 0) - dt);
     let speed = Math.min(320, normalSpeed + b.boost);
+    if (!Number.isFinite(b.vx) || !Number.isFinite(b.vy) || (!b.vx && !b.vy)) {
+      b.vx = speed * MIN_HORIZONTAL;
+      b.vy = -speed * Math.sqrt(1 - MIN_HORIZONTAL ** 2);
+    }
     const mag = Math.hypot(b.vx, b.vy) || 1;
     b.vx *= speed / mag;
     b.vy *= speed / mag;

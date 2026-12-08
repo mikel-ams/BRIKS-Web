@@ -1,3 +1,4 @@
+import { RESET_KEY, newGeneration } from './storage.js';
 import { MODE_SAVE_KEYS, validModeSave } from './mode-data.js';
 import { t } from '../i18n/t.js';
 import { normalizeTelemetry } from '../game/telemetry.js';
@@ -148,6 +149,7 @@ export function restoreBackup(b, store = localStorage) {
   } catch (e) {
     throw Error(t('s0021'), { cause: e });
   }
+  const previousGeneration = store.getItem(RESET_KEY);
   try {
     for (const [k, v] of Object.entries(data)) {
       let value = v;
@@ -162,6 +164,8 @@ export function restoreBackup(b, store = localStorage) {
       }
       store.setItem('briks.' + k, JSON.stringify(value));
     }
+    // Invalidate all live sessions only after the restored data is complete.
+    store.setItem(RESET_KEY, newGeneration());
   } catch (e) {
     let rollbackFailed = false;
     for (const [k, v] of previous) {
@@ -173,6 +177,12 @@ export function restoreBackup(b, store = localStorage) {
         console.error('BRIKS: error recuperando', k, err);
       }
     }
+    try {
+      if (store.getItem(RESET_KEY) !== previousGeneration) {
+        if (previousGeneration === null) store.removeItem(RESET_KEY);
+        else store.setItem(RESET_KEY, previousGeneration);
+      }
+    } catch { rollbackFailed = true; }
     throw Error(
       rollbackFailed
         ? t('s0022')
