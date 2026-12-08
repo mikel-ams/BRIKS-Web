@@ -1,6 +1,7 @@
 import { t } from '../i18n/t.js';
 // A reset generation prevents an older open tab from saving stale progress.
 export const RESET_KEY = 'briks.resetGeneration';
+export const newGeneration = () => JSON.stringify(Date.now() + ':' + Math.random());
 function generation(store) {
   return store.getItem(RESET_KEY);
 }
@@ -35,7 +36,7 @@ export function resetData(kind, store = localStorage) {
         if (!(e instanceof SyntaxError)) throw e;
       }
     }
-    store.setItem(RESET_KEY, JSON.stringify(Date.now() + ':' + Math.random()));
+    store.setItem(RESET_KEY, newGeneration());
   } catch (cause) {
     let failed = false;
     for (const [k, v] of snapshot) {
@@ -61,6 +62,22 @@ export function resetData(kind, store = localStorage) {
   }
 }
 const reported = new Set();
+const failures = new Set();
+export const storageFailures = () => [...failures];
+function notify() {
+  if (typeof globalThis.dispatchEvent === 'function')
+    globalThis.dispatchEvent(new Event('briks:storage'));
+}
+function fail(operation, key, error) {
+  const id = operation + ':' + key;
+  if (!failures.has(id)) { failures.add(id); notify(); }
+  report(operation, key, error);
+}
+function recovered(operation, key) {
+  const id = operation + ':' + key;
+  reported.delete(id);
+  if (failures.delete(id)) notify();
+}
 function report(operation, key, error) {
   const id = operation + ':' + key;
   if (reported.has(id)) return;
@@ -70,19 +87,32 @@ function report(operation, key, error) {
 export function read(key, fallback) {
   try {
     const v = localStorage.getItem('briks.' + key);
-    return v === null ? fallback : JSON.parse(v);
+    const value = v === null ? fallback : JSON.parse(v);
+    recovered('read', key);
+    return value;
   } catch (e) {
-    report('read', key, e);
+    fail('read', key, e);
     return fallback;
   }
 }
 export function write(key, value) {
   try {
-    if (generation(localStorage) !== initialGeneration) return false;
-    localStorage.setItem('briks.' + key, JSON.stringify(value));
+    if (generation(localStorage) !== initialGeneration) {
+      fail('write', key, new Error('Sesión invalidada'));
+      return false;
+    }
+    const encoded = JSON.stringify(value);
+    // One immediate retry of the same serialized value, never a delayed stale write.
+    try { localStorage.setItem('briks.' + key, encoded); }
+    catch (error) {
+      if (generation(localStorage) !== initialGeneration) throw error;
+      localStorage.setItem('briks.' + key, encoded);
+    }
+    recovered('write', key);
+    recovered('read', key);
     return true;
   } catch (e) {
-    report('write', key, e);
+    fail('write', key, e);
     return false;
   }
 }

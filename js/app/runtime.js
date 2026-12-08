@@ -11,7 +11,7 @@ import { createBadge } from '../ui/achievement-badges.js';
 export function startRuntime({ g, session, router, settings, reducedMotion,
   telemetry, persistence, updateInput, getArcade, noteAchievements, saveArcade,
   record, takePending, end, tickDaily, tickTransition, attractActive, demo, gyro, renderController,
-  getRenderer, getCanvas, palettes, audio, getToastQueue, resolveMode = getMode }) {
+  getRenderer, getCanvas, palettes, audio, getToastQueue, lifeFeedback, resolveMode = getMode }) {
   let depthBias = 0, lastFrame = 0, fps = 60, elapsed = 0, saveClock = 0, toastUntil = 0;
   let ambientTime = 0;
   const stop = loop(
@@ -110,7 +110,7 @@ export function startRuntime({ g, session, router, settings, reducedMotion,
       }
       if (elapsed > 0.1) {
         elapsed = 0;
-        hud(g, resolveMode(session.mode), session);
+        hud(g, resolveMode(session.mode), session, router.screen !== 'home' ? lifeFeedback : null);
         if (attract) {
           $('bossHud').hidden = true;
         }

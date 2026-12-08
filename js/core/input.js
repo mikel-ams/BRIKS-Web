@@ -1,4 +1,10 @@
 import { unprojectPaddleX } from '../render/foreground-tilt.js';
+export function activeModal(doc = document) {
+  const dialogs = [...doc.querySelectorAll('dialog[open]')];
+  const focused = doc.activeElement?.closest?.('dialog[open]');
+  // Native modal focus follows the top layer; explicit fallback covers focus loss.
+  return focused || dialogs.at(-1) || null;
+}
 export function input(canvas, game, settings, actions) {
   const abort = new AbortController();
   const listen = (target, name, fn) =>
@@ -27,13 +33,7 @@ export function input(canvas, game, settings, actions) {
     navClock = 0;
   const visible = (el) => !el.disabled && el.getClientRects().length > 0;
   const navigate = (dir) => {
-    const modal = document.getElementById('settings');
-    const updating = document.getElementById('applyUpdateDialog');
-    const root = updating?.open
-      ? updating
-      : modal?.open
-        ? modal
-        : document.getElementById('screen');
+    const root = activeModal() || document.getElementById('screen');
     const openList = root?.querySelector('.neo-options:not([hidden])');
     const list = [
       ...(openList || root || document).querySelectorAll(
@@ -52,12 +52,14 @@ export function input(canvas, game, settings, actions) {
   };
   const confirm = () => {
     const el = document.activeElement;
-    if (el?.matches('button,input[type=checkbox]') && visible(el)) el.click();
+    const modal = activeModal();
+    if (el?.matches('button,input[type=checkbox]') && visible(el) && (!modal || modal.contains(el))) el.click();
     else navigate(1);
   };
   const adjustRange = (dir) => {
     const el = document.activeElement;
-    if (!el?.matches('input[type=range]') || !dir) return false;
+    const modal = activeModal();
+    if (!el?.matches('input[type=range]') || !dir || (modal && !modal.contains(el))) return false;
     dir > 0 ? el.stepUp() : el.stepDown();
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));

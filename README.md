@@ -2,7 +2,7 @@
 
 Videojuego arcade de bloques para web, instalable como PWA. JavaScript ES Modules, Canvas 2D y Three.js, sin frameworks.
 
-**Versión de partida:** 1.15.0-rc.2 (candidata a estable).
+**Versión actual:** 1.15.0-rc.5 (candidata a estable; validación física y PWA real pendientes).
 
 ## Juego
 
@@ -41,4 +41,4 @@ Abrir http://localhost:8000. No utilizar file://. Para modificar recursos desple
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): dependencias y licencias externas.
 - [SECURITY.md](SECURITY.md): comunicación de vulnerabilidades.
 
-La primera importación parte del ZIP de producción rc.2 verificado. El estado de publicación se comprueba en el árbol Git; este README no certifica por sí solo la presencia del código ni una versión estable.
+La primera importación parte del ZIP de producción rc.2 verificado. El código y QA se han actualizado desde el ZIP de producción rc.5; véase [el informe de validación](QA/RELEASE-1.15.0-rc.5.md). El estado de publicación se comprueba en el árbol Git; este README no certifica por sí solo la presencia del código ni una versión estable.

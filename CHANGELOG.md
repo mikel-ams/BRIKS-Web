@@ -2,6 +2,19 @@
 
 El repositorio se inicializa con BRIKS 1.15.0-rc.2. Se conserva la numeración histórica de la aplicación; no se inventan commits antiguos.
 
+## 1.15.0-rc.5
+- Protección de la restauración de copias frente a sesiones obsoletas.
+- Recuperación idempotente de rachas, históricos y trofeos diarios.
+- Foco limitado al modal activo y avisos/reintentos de persistencia.
+- Metadatos de los siete modos y normalización de velocidades inválidas de la bola.
+- QA: 120 pruebas Node y 267 hashes del SW verificados; validación física y PWA real pendientes.
+
+## 1.15.0-rc.4
+- Feedback visual al perder o ganar vidas y animación del contador de puntuación; movimiento reducido respetado.
+
+## 1.15.0-rc.3
+- Eventos y animaciones de puntuación compartidos por Canvas y WebGL, sin modificar reglas ni balance.
+
 ## 1.15.0-rc.2
 - Foco inicial neutro en el menú principal.
 - Boss Rush: continuación manual y automática, confirmación de abandono.

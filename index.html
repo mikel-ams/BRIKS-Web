@@ -9,12 +9,12 @@
     <meta name="theme-color" content="#101321" />
     <meta
       name="description"
-      content="Juega a BRIKS: arcade de bloques con estética retro, 100 niveles, 10 jefes y modo infinito. Gratis, sin cuenta y con progreso local."
+      content="Juega a BRIKS: arcade de bloques con estética retro, 100 niveles, 10 jefes y siete modos de juego. Gratis, sin cuenta y con progreso local."
     />
     <meta property="og:title" content="BRIKS — Arcade de bloques" />
     <meta
       property="og:description"
-      content="Rompe bloques, supera 100 niveles y desafía a diez jefes. Juega también en modo infinito y Modo Marathon."
+      content="Rompe bloques, supera 100 niveles y desafía a diez jefes. Siete modos: Campaña, Infinito, Marathon, Contrarreloj, Reto Diario, Boss Rush y Fantasma."
     />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content="website" />
@@ -38,6 +38,7 @@
     </script>
   </head>
   <body data-mode="menu" data-ui-theme="dark" data-palette="nes">
+    <p class="storage-notice" data-storage-notice role="status" hidden></p>
     <noscript
       ><p
         style="
@@ -204,7 +205,7 @@
           <button id="pauseBtn" aria-label="Pausa">Ⅱ</button>
         </footer>
         <footer id="homeVersion" class="home-version" hidden>
-          <span>V.1.15.0-rc.2</span>
+          <span>V.1.15.0-rc.5</span>
         </footer>
       </section>
 
@@ -212,12 +213,13 @@
         <span
           ><span class="led"></span>
           <span id="renderStatus">INICIANDO</span></span
-        ><span>BRIKS · 1.15.0-rc.2</span>
+        ><span>BRIKS · 1.15.0-rc.3</span>
       </footer>
     </main>
 
     <dialog id="settings" aria-labelledby="settingsTitle">
       <form method="dialog">
+        <p class="storage-notice storage-notice-modal" data-storage-notice role="status" hidden></p>
         <div class="sheethead">
           <h2 id="settingsTitle">CONFIGURACIÓN</h2>
           <button aria-label="Cerrar configuración">×</button>
@@ -482,7 +484,7 @@
                 </p>
               </div>
               <p class="settings-version">
-                Versión instalada: <strong>1.15.0-rc.2</strong>
+                Versión instalada: <strong>1.15.0-rc.3</strong>
               </p>
               <button type="button" class="settings-back">← CATEGORÍAS</button>
             </section>
@@ -539,7 +541,9 @@
       </div>
     </div>
 
+    <div id="scoreLayer" popover="manual" aria-hidden="true"></div>
     <div id="impactLayer" popover="manual" aria-hidden="true"></div>
+    <div id="lifeFeedbackLayer" aria-live="polite" aria-atomic="true"></div>
     <script type="module" src="js/bootstrap.js"></script>
   </body>
 </html>
